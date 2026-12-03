@@ -3,409 +3,384 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>OBC Mess - Admin Dashboard</title>
+    <title>The Journey | Celestial Vault Portal</title>
     
-    <!-- 🔥 PWA & PREMIUM META TAGS 🔥 -->
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#007AFF">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="OBC Mess">
-    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,700;0,800;1,600&family=Playfair+Display:ital,wght=0,700;0,900;1,600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 
-    <!-- Firebase SDKs -->
-    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
     <style>
-        /* ================= PREMIUM BASE STYLES ================= */
-        :root { --bg-color: #f4f6f9; --card-bg: #ffffff; --text-main: #1d1d1f; --text-muted: #86868b; --primary: #007AFF; --success: #34C759; --danger: #FF3B30; --warning: #FF9500; }
-        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background: var(--bg-color); color: var(--text-main); margin: 0; padding: 0; padding-bottom: 90px; overflow-x: hidden; }
-        body.modal-open { overflow: hidden; overscroll-behavior-y: none; }
-
-        /* Loader */
-        #app-loader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-color); z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-        .spinner { border: 4px solid rgba(0, 122, 255, 0.2); border-top: 4px solid var(--primary); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin-bottom: 15px; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-        #main-app { display: none; animation: fadeIn 0.4s ease; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* Header */
-        .header { padding: 30px 20px 20px 20px; display: flex; justify-content: space-between; align-items: center; }
-        .header p { margin: 0; font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
-        .header h1 { margin: 2px 0 0 0; font-size: 28px; font-weight: 800; color: var(--text-main); letter-spacing: -0.5px;}
-        .admin-avatar { width: 48px; height: 48px; border-radius: 16px; background: linear-gradient(135deg, #000, #333); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; box-shadow: 0 8px 16px rgba(0,0,0,0.15); }
-
-        /* Stats Grid */
-        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 0 20px; margin-bottom: 20px; }
-        .stat-card { padding: 20px; border-radius: 24px; color: #fff; box-shadow: 0 10px 20px rgba(0,0,0,0.08); cursor: pointer; transition: 0.2s; position: relative; overflow: hidden; display: block;}
-        .stat-card:active { transform: scale(0.94); }
-        .stat-card h3 { margin: 0; font-size: 14px; font-weight: 600; opacity: 0.9; }
-        .stat-card h2 { margin: 5px 0 0 0; font-size: 34px; font-weight: 800; }
-        .stat-card p { margin: 5px 0 0 0; font-size: 11px; font-weight: 700; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.5px;}
-        .bg-green { background: linear-gradient(135deg, #34C759, #30b050); }
-        .bg-red { background: linear-gradient(135deg, #FF3B30, #e6352b); }
-        .bg-black { background: linear-gradient(135deg, #2c2c2e, #1c1c1e); }
-        .bg-blue { background: linear-gradient(135deg, #007AFF, #0066d6); }
-
-        /* Search & Controls */
-        .controls-row { padding: 0 20px; display: flex; gap: 10px; margin-bottom: 15px; align-items: center; }
-        .search-box { flex: 1; padding: 14px 20px; border-radius: 16px; border: none; background: #e3e3e8; outline: none; font-size: 15px; font-weight: 500; color: var(--text-main); transition: 0.2s; }
-        .search-box:focus { background: #fff; box-shadow: 0 0 0 2px var(--primary); }
-        .btn-sort { background: #fff; border: 1px solid #e5e5ea; padding: 0 15px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--text-main); box-shadow: 0 4px 10px rgba(0,0,0,0.03); cursor: pointer; height: 48px; gap: 6px; transition: 0.2s;}
-        .btn-sort:active { background: #f0f0f5; transform: scale(0.95);}
-
-        /* Guest Nav Banner */
-        .guest-nav-banner { background: var(--card-bg); margin: 0 20px 20px 20px; border-radius: 18px; padding: 15px 20px; display: flex; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.03); cursor: pointer; transition: 0.2s; border: 1px solid rgba(0,0,0,0.02); }
-        .guest-nav-banner:active { transform: scale(0.97); background: #f9f9f9; }
-        .guest-icon-small { font-size: 22px; margin-right: 15px; background: rgba(0, 122, 255, 0.1); width: 45px; height: 45px; display: flex; justify-content: center; align-items: center; border-radius: 12px; }
-
-        /* List Section */
-        .section-header { display: flex; justify-content: space-between; align-items: flex-end; padding: 0 20px; margin-bottom: 10px; }
-        .section-header h4 { margin: 0; font-size: 13px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;}
-        .list-container { padding: 0 20px; display: flex; flex-direction: column; gap: 12px; }
-        .list-item { background: var(--card-bg); border-radius: 20px; padding: 16px; display: flex; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.03); cursor: pointer; transition: 0.2s; text-decoration: none; color: inherit; border: 1px solid rgba(0,0,0,0.02);}
-        .list-item:active { transform: scale(0.97); background: #f9f9f9;}
-        .list-avatar { width: 50px; height: 50px; border-radius: 14px; object-fit: cover; margin-right: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);}
-        .list-info { flex: 1; }
-        .list-info h4 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.3px;}
-        .list-info p { margin: 3px 0 0 0; font-size: 13px; color: var(--text-muted); font-weight: 500;}
-        .badge { padding: 6px 12px; border-radius: 10px; font-size: 11px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;}
-        .text-green { color: var(--success); background: rgba(52, 199, 89, 0.15); }
-        .text-red { color: var(--danger); background: rgba(255, 59, 48, 0.15); border: 1px solid rgba(255,59,48,0.3);}
-        .text-gray { color: var(--text-muted); background: rgba(142, 142, 147, 0.15); }
-        .text-blue { color: var(--primary); background: rgba(0, 122, 255, 0.15); }
-
-        /* 🔥 NEW BOTTOM NAV (5 ITEMS) 🔥 */
-        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border-top: 1px solid rgba(0,0,0,0.05); display: flex; justify-content: space-around; padding: 12px 5px 25px 5px; z-index: 100; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-muted); font-size: 10px; font-weight: 700; cursor: pointer; text-decoration: none; transition: 0.2s; flex: 1;}
-        .nav-item.active { color: var(--primary); }
-        .nav-icon { font-size: 22px; margin-bottom: 4px; transition: transform 0.2s;}
-        .nav-item:active .nav-icon { transform: scale(0.8); }
-
-        /* Bottom Sheets */
-        .bottom-sheet-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.4); z-index: 1000; opacity: 0; visibility: hidden; transition: 0.3s; backdrop-filter: blur(3px);}
-        .bottom-sheet-overlay.active { opacity: 1; visibility: visible; }
-        .bottom-sheet { position: absolute; bottom: 0; left: 0; width: 100%; background: var(--card-bg); border-radius: 30px 30px 0 0; padding: 0px 0px 20px 0px; box-shadow: 0 -10px 40px rgba(0,0,0,0.15); transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1); z-index: 1001; max-height: 85vh; display: flex; flex-direction: column;}
-        .bottom-sheet-overlay.active .bottom-sheet { transform: translateY(0); }
+        .font-luxury { font-family: 'Playfair Display', serif; }
+        .font-sans-premium { font-family: 'Plus Jakarta Sans', sans-serif; }
         
-        .sheet-header { padding: 15px 25px; background: var(--card-bg); border-radius: 30px 30px 0 0; position: sticky; top: 0; z-index: 10; touch-action: none; border-bottom: 1px solid rgba(0,0,0,0.05);}
-        .drag-handle-area { width: 100%; height: 20px; display: flex; justify-content: center; align-items: flex-start; cursor: grab; padding-top: 5px; margin-bottom: 5px;}
-        .drag-handle { width: 45px; height: 5px; background: #d1d1d6; border-radius: 5px; }
-        .sheet-title { font-size: 20px; font-weight: 800; text-align: center; color: var(--text-main); margin: 0; }
-        
-        .sheet-content { padding: 15px 25px; overflow-y: auto; flex-grow: 1; overscroll-behavior: contain; }
+        .premium-gpu {
+            will-change: transform, opacity, filter;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
 
-        .meal-row { display: flex; justify-content: space-between; align-items: center; background: #f9f9f9; padding: 16px 20px; border-radius: 16px; margin-bottom: 12px; font-weight: 700; font-size: 15px; border: 1px solid #f0f0f0;}
-        .meal-row span:last-child { color: var(--primary); font-size: 18px; font-weight: 800; background: rgba(0,122,255,0.1); padding: 4px 12px; border-radius: 10px;}
-        
-        .sort-group { margin-bottom: 15px; }
-        .sort-group h4 { font-size: 12px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; font-weight: 700;}
-        .sort-option { display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; background: #f9f9f9; border-radius: 12px; margin-bottom: 6px; font-weight: 600; font-size: 14px; cursor: pointer; border: 2px solid transparent;}
-        .sort-option.active { border-color: var(--primary); background: rgba(0,122,255,0.05); color: var(--primary);}
-        
-        .btn-sheet-close { width: 100%; background: var(--primary); color: #fff; border: none; padding: 16px; border-radius: 16px; font-size: 16px; font-weight: 700; margin-top: 5px; cursor: pointer; transition: 0.2s; box-shadow: 0 8px 20px rgba(0,122,255,0.25);}
-        .btn-sheet-close:active { transform: scale(0.97); box-shadow: 0 4px 10px rgba(0,122,255,0.15);}
+        .animated-cosmic-bg {
+            background: radial-gradient(circle at 50% 35%, rgba(20, 12, 38, 0.95) 0%, rgba(6, 4, 14, 0.98) 60%, #020106 100%), 
+                        radial-gradient(circle at center, transparent 10%, rgba(0, 0, 0, 0.9) 100%);
+            position: relative;
+        }
+
+        /* Ambient Aura Pulsing for Flowers & Background */
+        @keyframes ambientBloom {
+            0%, 100% { filter: drop-shadow(0 0 25px rgba(244, 63, 94, 0.25)) brightness(1.1); }
+            50% { filter: drop-shadow(0 0 45px rgba(236, 72, 153, 0.45)) brightness(1.25); }
+        }
+
+        .original-center-bouquet {
+            position: absolute;
+            top: 50%; 
+            left: 50%;
+            transform: translate(-50%, -46%);
+            width: 88%;
+            max-width: 360px;
+            pointer-events: none;
+            z-index: 4; 
+            animation: ambientBloom 6s ease-in-out infinite;
+        }
+
+        .single-bulbs-garland {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%) scale(1.03);
+            width: 100%;
+            max-width: 460px;
+            height: auto;
+            pointer-events: none;
+            z-index: 30;
+            mix-blend-mode: screen;
+            filter: drop-shadow(0 10px 20px rgba(251, 191, 36, 0.3));
+        }
+
+        @keyframes safeStickerOrbit {
+            0% { top: 12%; left: 8%; transform: scale(1) rotate(0deg); }
+            25% { top: 14%; left: 65%; transform: scale(1.05) rotate(6deg); }
+            50% { top: 68%; left: 68%; transform: scale(0.95) rotate(-6deg); }
+            75% { top: 64%; left: 10%; transform: scale(1.03) rotate(4deg); }
+            100% { top: 12%; left: 8%; transform: scale(1) rotate(0deg); }
+        }
+        .animate-constrained-sticker {
+            position: fixed;
+            animation: safeStickerOrbit 20s linear infinite;
+        }
+
+        .animate-glass-platform {
+            animation: platformFloat 5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+        }
+        @keyframes platformFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* 💎 GLASS VAULT CARD */
+        .glass-vault-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(15, 10, 30, 0.55) 100%);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 
+                        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+                        0 0 40px rgba(244, 63, 94, 0.15);
+        }
+
+        /* Cyberpunk Pink Neon Ring Glow */
+        .neon-input-glow {
+            background: rgba(4, 2, 10, 0.75);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), 0 0 15px rgba(244, 63, 94, 0.1);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .neon-input-glow:focus-within {
+            border-color: rgba(244, 63, 94, 0.8);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), 0 0 25px rgba(244, 63, 94, 0.4);
+        }
+
+        .heart-mask {
+            -webkit-text-security: none;
+            color: #ff2a74 !important;
+            text-shadow: 0 0 18px rgba(255, 42, 116, 0.8);
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 412px;
+            height: 100vh;
+            max-height: 892px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .async-glow-node {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            filter: blur(50px);
+            opacity: 0.6;
+        }
+        .gold-dust-node {
+            position: absolute;
+            background: radial-gradient(circle, rgba(253, 186, 116, 0.8) 0%, rgba(245, 158, 11, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* 👑 BOLD BIRTHDAY TEXT GLOW EFFECT */
+        .bday-title-glow {
+            text-shadow: 0 0 20px rgba(244, 63, 94, 0.6), 0 0 40px rgba(236, 72, 153, 0.4);
+        }
     </style>
 </head>
-<body>
+<body id="masterBody" class="animated-cosmic-bg text-slate-100 font-sans-premium min-h-screen w-full flex items-center justify-center overflow-hidden relative select-none">
 
-    <div id="app-loader">
-        <div class="spinner"></div>
-    </div>
+    <!-- DYNAMIC AMBIENT LIGHTING LAYER -->
+    <div id="asyncLightsMatrix" class="absolute inset-0 pointer-events-none z-0"></div>
+    <div id="goldDustMatrixContainer" class="absolute inset-0 pointer-events-none overflow-hidden z-10"></div>
 
-    <div id="main-app">
-        <div class="header">
-            <div>
-                <p id="today-date">Loading...</p>
-                <h1>Dashboard</h1>
-            </div>
-            <div class="admin-avatar">A</div>
-        </div>
+    <!-- PRESERVED DECORATIVE ASSETS WITH AUTOMATIC FALLBACKS -->
+    <img src="images/bulbs-string.png" onerror="this.onerror=null; this.src='bulbs-string.png';" class="single-bulbs-garland premium-gpu" alt="Hanging Bulbs String">
+    <img src="images/lotus-bg.png" onerror="this.onerror=null; this.src='lotus-bg.png';" class="original-center-bouquet premium-gpu" alt="Original Center Bouquet">
 
-        <div class="stats-grid">
-            <div class="stat-card bg-green" onclick="setFilterAndSort('active', 'smart')">
-                <h3>Active</h3><h2 id="stat-active">0</h2><p>Click to Filter</p>
-            </div>
-            <div class="stat-card bg-red" onclick="setFilterAndSort('fee_due', 'smart')">
-                <h3>Overdue</h3><h2 id="stat-due">0</h2><p>Click to Filter</p>
-            </div>
-            <div class="stat-card bg-black" onclick="setFilterAndSort('all', 'smart')">
-                <h3>Capacity</h3><h2 id="stat-total">0</h2><p>Regular List</p>
-            </div>
-            <div class="stat-card bg-blue" onclick="openSheet('meals-sheet')">
-                <h3>Meals</h3><h2 id="stat-meals">0</h2><p>Served Today</p>
-            </div>
-        </div>
+    <canvas id="touchCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
 
-        <div class="controls-row">
-            <input type="text" id="search-box" class="search-box" placeholder="🔍 Search Name or Code..." onkeyup="applySortAndFilter()">
-            <button class="btn-sort" onclick="openSheet('sort-sheet')">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"></line><line x1="8" y1="12" x2="20" y2="12"></line><line x1="12" y1="18" x2="20" y2="18"></line></svg>
-                Sort
-            </button>
-        </div>
-
-        <!-- GUEST DIRECTORY BUTTON -->
-        <div class="guest-nav-banner" onclick="window.location.href='guest.html'">
-            <div class="guest-icon-small">🏃</div>
-            <div style="flex:1;">
-                <h4 style="margin:0; font-size:16px; color:var(--text-main); font-weight:700;">Guest Directory</h4>
-                <p style="margin:2px 0 0 0; font-size:12px; color:var(--text-muted); font-weight:500;">Manage temporary passes & visitors</p>
-            </div>
-            <div style="color:var(--primary); font-weight:800; font-size:18px;">❯</div>
-        </div>
-
-        <div class="section-header">
-            <h4 id="list-title">Regular Students (Smart Sorted)</h4>
-            <span id="filter-badge" style="display:none; font-size:11px; font-weight:700; color:var(--primary); background:rgba(0,122,255,0.1); padding:4px 10px; border-radius:8px;">Filtered</span>
-        </div>
-        
-        <div class="list-container" id="student-list"></div>
-
-        <!-- 🔥 NEW BOTTOM NAV (5 TABS) 🔥 -->
-        <div class="bottom-nav">
-            <a href="index.html" class="nav-item active">
-                <div class="nav-icon">🏠</div><span>Home</span>
-            </a>
-            <a href="add.html" class="nav-item">
-                <div class="nav-icon">➕</div><span>Add</span>
-            </a>
-            <a href="notification.html" class="nav-item">
-                <div class="nav-icon">🔔</div><span>Alerts</span>
-            </a>
-            <a href="adminmeal.html" class="nav-item">
-                <div class="nav-icon">🍽️</div><span>Menu</span>
-            </a>
-            <a href="setting.html" class="nav-item">
-                <div class="nav-icon">⚙️</div><span>Settings</span>
-            </a>
+    <!-- 🌸 FLOATING MASCOT STICKER LOOP -->
+    <div id="roamingDoll" onclick="handleDynamicStickerClicks()" class="animate-constrained-sticker w-20 h-28 cursor-pointer select-none z-50 premium-gpu filter drop-shadow-[0_12px_25px_rgba(244,63,94,0.35)]">
+        <img id="mascotDynamicImg" src="images/mascot.png" onerror="handleMascotLoadError(this)" class="w-full h-full object-contain" alt="Cute Mascot Doll">
+        <div id="dollBubble" class="absolute -top-11 left-1/2 -translate-x-1/2 bg-slate-900/90 backdrop-blur-md border border-pink-500/30 py-1 px-3 rounded-xl shadow-lg text-[9px] font-extrabold text-pink-300 tracking-wide scale-100 transition-all duration-300 whitespace-nowrap">
+            Tap for Today's Key! 🔑🌸
         </div>
     </div>
 
-    <!-- MEALS BOTTOM SHEET -->
-    <div id="meals-sheet" class="bottom-sheet-overlay" onclick="closeSheetOutside(event, 'meals-sheet')">
-        <div class="bottom-sheet" id="meals-sheet-content">
-            <div class="sheet-header" id="meals-header">
-                <div class="drag-handle-area"><div class="drag-handle"></div></div>
-                <div class="sheet-title">🍽️ Today's Consumption</div>
-            </div>
-            <div class="sheet-content">
-                <div class="meal-row"><span>🌅 Breakfast</span> <span id="md-b">0</span></div>
-                <div class="meal-row"><span>☀️ Lunch</span> <span id="md-l">0</span></div>
-                <div class="meal-row"><span>🌙 Dinner</span> <span id="md-d">0</span></div>
-                
-                <!-- REDIRECT BUTTON TO MEAL.HTML (Analytics Page) -->
-                <button class="btn-sheet-close" onclick="window.location.href='meal.html'">📊 View More Details</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- SORT BOTTOM SHEET -->
-    <div id="sort-sheet" class="bottom-sheet-overlay" onclick="closeSheetOutside(event, 'sort-sheet')">
-        <div class="bottom-sheet" id="sort-sheet-content">
-            <div class="sheet-header" id="sort-header">
-                <div class="drag-handle-area"><div class="drag-handle"></div></div>
-                <div class="sheet-title">Sort & Filter</div>
-            </div>
-            <div class="sheet-content">
-                <div class="sort-group">
-                    <h4>Filter By Status</h4>
-                    <div class="sort-option active" id="flt-all" onclick="updateFilter('all')">View All Students <span>✔</span></div>
-                    <div class="sort-option" id="flt-active" onclick="updateFilter('active')">🟢 Active Only <span></span></div>
-                    <div class="sort-option" id="flt-fee_due" onclick="updateFilter('fee_due')">🔴 Overdue Only <span></span></div>
-                    <div class="sort-option" id="flt-paused" onclick="updateFilter('paused')">⏸️ Paused (Leave) <span></span></div>
-                </div>
-
-                <div class="sort-group">
-                    <h4>Sort Order</h4>
-                    <div class="sort-option active" id="srt-smart" onclick="updateSort('smart')">⚡ Smart (Due first) <span>✔</span></div>
-                    <div class="sort-option" id="srt-days_asc" onclick="updateSort('days_asc')">⏳ Days Low to High <span></span></div>
-                    <div class="sort-option" id="srt-days_desc" onclick="updateSort('days_desc')">⏳ Days High to Low <span></span></div>
-                    <div class="sort-option" id="srt-az" onclick="updateSort('az')">🔤 Name: A to Z <span></span></div>
-                </div>
-
-                <button class="btn-sheet-close" onclick="closeSheet('sort-sheet')">Apply & Close</button>
-            </div>
-        </div>
-    </div>
-
-<script>
-    const firebaseConfig = { apiKey: "AIzaSyAA2P2IM5aPzJj10XMGLn_9BMSJhKeMGiE", authDomain: "obc-mess-system.firebaseapp.com", projectId: "obc-mess-system", storageBucket: "obc-mess-system.firebasestorage.app", messagingSenderId: "501219370424", appId: "1:501219370424:web:1dddaefc10e8bd21efdb4d" };
-    if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
-    const auth = firebase.auth();
-
-    let allStudents = [], todayAttendance = [];
-    let currentFilter = 'all', currentSort = 'smart'; 
-
-    const options = { weekday: 'long', month: 'long', day: 'numeric' };
-    document.getElementById('today-date').innerText = new Date().toLocaleDateString('en-US', options);
-
-    auth.onAuthStateChanged((user) => {
-        if (!user) window.location.replace("login.html"); 
-        else {
-            document.getElementById("app-loader").style.display = "none";
-            document.getElementById("main-app").style.display = "block";
-            startDatabaseSync(); 
-        }
-    });
-
-    function getDaysLeft(dateStr) {
-        let today = new Date(); today.setHours(0,0,0,0);
-        let target = new Date(dateStr);
-        return Math.ceil((target - target.getTimezoneOffset()*60000 - today) / (1000 * 60 * 60 * 24));
-    }
-
-    function startDatabaseSync() {
-        db.collection("students").onSnapshot((snap) => {
-            allStudents = []; let tTotal = 0, tActive = 0, tDue = 0;
+    <!-- 📱 MAIN PORTABLE FRAME CONTAINMENT -->
+    <div class="phone-container relative z-20 px-4">
+        <div id="magneticWrapper" class="w-full flex flex-col items-center justify-center relative premium-gpu animate-glass-platform py-4">
             
-            snap.forEach(doc => {
-                let data = doc.data(); 
+            <!-- MODULE 1: PASSCODE INPUT PORTAL -->
+            <div id="passcodePortal" class="w-full rounded-[2.5rem] p-7 text-center relative premium-gpu glass-vault-card transition-all duration-500">
+                <div class="flex items-center justify-center gap-2 mb-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-pink-500 animate-ping"></span>
+                    <span class="text-[9px] font-extrabold tracking-[0.5em] text-pink-400 uppercase">CELESTIAL VAULT ACCESS</span>
+                </div>
                 
-                // Skip guests so they don't mess up main dashboard stats/list
-                if(data.isGuest === true) return; 
+                <h1 class="font-luxury font-black text-3xl text-transparent bg-clip-text bg-gradient-to-r from-white via-pink-100 to-rose-300 mb-6 tracking-tight drop-shadow-sm">
+                    Decrypt Your Sky ☁️
+                </h1>
+                
+                <div class="relative w-full mb-5 neon-input-glow rounded-2xl p-1">
+                    <div id="heartDisplayOverlay" class="absolute inset-0 flex items-center justify-center text-2xl font-bold tracking-[0.45em] pointer-events-none heart-mask text-center w-full z-10 select-none"></div>
+                    <input type="text" id="secretInput" pattern="[0-9]*" inputmode="numeric" maxlength="4" placeholder="••••" oninput="processHeartTextFormatting(this)"
+                        class="w-full text-center text-2xl font-bold tracking-[0.45em] py-3.5 bg-transparent focus:outline-none opacity-100 text-transparent select-none caret-pink-500 font-sans-premium relative z-0 placeholder-slate-600 transition-all duration-300" style="-webkit-text-fill-color: transparent; -webkit-user-select: none;" />
+                </div>
+                
+                <button onclick="verifySecretCode()" class="w-full bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-extrabold tracking-[0.25em] text-[10px] py-4 rounded-xl shadow-[0_10px_25px_rgba(244,63,94,0.4)] border border-white/20 active:scale-[0.98] transition-all duration-200 premium-gpu">
+                    INITIALIZE UNIVERSE 🚀
+                </button>
+                <p id="errorFeedback" class="text-[9px] text-rose-400 font-extrabold mt-3 h-3 tracking-wider uppercase drop-shadow"></p>
+            </div>
 
-                let days = getDaysLeft(data.feeValidTill); data.daysLeft = days; 
+            <!-- MODULE 2: BOLD "HAPPY BIRTHDAY BETTUU" CARD (TIMER REMOVED) -->
+            <div id="surprisePortal" class="w-full rounded-[2.5rem] p-7 text-center absolute z-20 premium-gpu opacity-0 scale-75 pointer-events-none transition-all duration-500 glass-vault-card flex flex-col items-center justify-center min-h-[320px]">
                 
-                if(days < 0 && data.status === 'active') { 
-                    db.collection("students").doc(data.code).update({status: 'fee_due'}); 
-                    data.status = 'fee_due'; 
+                <span class="text-[10px] font-extrabold tracking-[0.5em] text-pink-400 uppercase block mb-3 animate-pulse">
+                    ✨ GALAXY UNLOCKED ✨
+                </span>
+                
+                <div class="bg-slate-950/60 border border-pink-500/20 rounded-3xl p-6 my-2 text-center w-full shadow-2xl relative overflow-hidden">
+                    <div class="absolute -top-10 -left-10 w-24 h-24 bg-pink-500/10 rounded-full blur-2xl"></div>
+                    <div class="absolute -bottom-10 -right-10 w-24 h-24 bg-purple-500/10 rounded-full blur-2xl"></div>
+
+                    <h1 class="font-luxury font-black text-3xl sm:text-4xl leading-tight text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-rose-400 to-purple-300 tracking-tight bday-title-glow py-2">
+                        HAPPY BIRTHDAY BETTUU! 🎉🎂
+                    </h1>
+                    
+                    <div class="w-12 h-1 bg-gradient-to-r from-pink-500 to-purple-500 mx-auto my-3 rounded-full"></div>
+
+                    <p class="text-xs font-bold text-slate-200 leading-relaxed tracking-wide px-2 mt-2">
+                        Welcome to your ultimate magical space! Opening your world in just a second... ❤️✨
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const SECRET_KEY = "2910";
+        let isPasswordResolved = false;
+        let dollTapsCount = 0;
+
+        function handleMascotLoadError(imgObj) {
+            const currentSrc = imgObj.src;
+            if (currentSrc.includes('images/')) {
+                imgObj.src = currentSrc.replace('images/', '');
+            }
+        }
+
+        function setMascotImage(fileName) {
+            const targetImg = document.getElementById('mascotDynamicImg');
+            targetImg.src = `images/${fileName}`;
+            targetImg.onerror = function() {
+                this.onerror = null;
+                this.src = fileName;
+            };
+        }
+
+        function handleDynamicStickerClicks() {
+            const bubble = document.getElementById("dollBubble");
+            const dollNode = document.getElementById("roamingDoll");
+            
+            gsap.fromTo(dollNode, { scale: 0.9, rotation: -8 }, { scale: 1.08, rotation: 8, duration: 0.3, ease: "back.out(1.5)" });
+
+            if (!isPasswordResolved) {
+                dollTapsCount++;
+                if (dollTapsCount === 1) {
+                    setMascotImage("mascot_confused.png");
+                    bubble.innerText = "Hehe, looking for today's code? 😜";
+                } else if (dollTapsCount === 2) {
+                    bubble.innerText = "One more tap and I'll spill! 🤫🌸";
+                } else if (dollTapsCount >= 3) {
+                    setMascotImage("mascot_happy.png");
+                    bubble.innerText = `Today's Key is ${SECRET_KEY}! 🔑✨`;
+                    setTimeout(() => { 
+                        setMascotImage("mascot.png"); 
+                        bubble.innerText = "Tap for Today's Key! 🔑🌸";
+                        dollTapsCount = 0; 
+                    }, 5000);
                 }
-                
-                allStudents.push(data); tTotal++;
-                if(data.status === 'active') tActive++; 
-                else if(data.status === 'fee_due') tDue++;
-            });
-            
-            document.getElementById("stat-total").innerText = tTotal; 
-            document.getElementById("stat-active").innerText = tActive; 
-            document.getElementById("stat-due").innerText = tDue;
-            applySortAndFilter();
-        });
-
-        let todayStr = new Date().toISOString().split('T')[0];
-        db.collection("attendance").where("date", "==", todayStr).onSnapshot(snap => {
-            todayAttendance = []; snap.forEach(doc => todayAttendance.push(doc.data()));
-            document.getElementById("stat-meals").innerText = snap.size;
-            updateMealsBreakdown();
-        });
-    }
-
-    function setFilterAndSort(filterType, sortType) {
-        updateFilter(filterType); updateSort(sortType); applySortAndFilter();
-        window.scrollTo({ top: document.getElementById('search-box').offsetTop - 20, behavior: 'smooth' });
-    }
-
-    function updateFilter(type) {
-        currentFilter = type; document.querySelectorAll("[id^='flt-']").forEach(el => { el.classList.remove('active'); el.querySelector('span').innerText = ''; });
-        document.getElementById('flt-' + type).classList.add('active'); document.getElementById('flt-' + type).querySelector('span').innerText = '✔';
-    }
-
-    function updateSort(type) {
-        currentSort = type; document.querySelectorAll("[id^='srt-']").forEach(el => { el.classList.remove('active'); el.querySelector('span').innerText = ''; });
-        document.getElementById('srt-' + type).classList.add('active'); document.getElementById('srt-' + type).querySelector('span').innerText = '✔';
-    }
-
-    function applySortAndFilter() {
-        let filtered = allStudents.filter(s => currentFilter === 'all' ? true : s.status === currentFilter);
-        let q = document.getElementById("search-box").value.toLowerCase();
-        if(q) filtered = filtered.filter(s => s.name.toLowerCase().includes(q) || s.code.includes(q));
-
-        filtered.sort((a, b) => {
-            if(currentSort === 'smart') return a.daysLeft - b.daysLeft; 
-            else if(currentSort === 'days_asc') return a.daysLeft - b.daysLeft;
-            else if(currentSort === 'days_desc') return b.daysLeft - a.daysLeft;
-            else if(currentSort === 'az') return a.name.localeCompare(b.name);
-        });
-
-        if(currentFilter !== 'all') { 
-            document.getElementById('filter-badge').style.display = 'inline-block'; 
-            document.getElementById('filter-badge').innerText = currentFilter.toUpperCase().replace('_', ' '); 
-        } else {
-            document.getElementById('filter-badge').style.display = 'none';
+            } else {
+                setMascotImage("mascot_excited.png");
+                bubble.innerText = "Warping to your universe! 🥰🚀";
+            }
         }
 
-        renderList(filtered);
-    }
+        function verifySecretCode() {
+            const inputField = document.getElementById('secretInput');
+            const errorBox = document.getElementById('errorFeedback');
 
-    function renderList(list) {
-        const container = document.getElementById("student-list"); container.innerHTML = "";
-        if(list.length === 0) { container.innerHTML = `<div style="text-align:center; padding: 30px; color:#888; font-weight:600;">No regular records found.</div>`; return; }
+            if (inputField.value.trim() === SECRET_KEY) {
+                isPasswordResolved = true;
+                
+                setMascotImage("mascot_happy.png");
+                document.getElementById("dollBubble").innerText = "YAY! Access Granted! 😍🎉";
 
-        list.forEach(stu => {
-            let badgeClass = 'text-green', badgeText = stu.daysLeft >= 0 ? stu.daysLeft + ' Days' : 'Overdue';
-            if(stu.status === 'banned') { badgeClass = 'text-gray'; badgeText = 'BANNED'; }
-            else if(stu.status === 'paused') { badgeClass = 'text-blue'; badgeText = 'PAUSED ⏸'; }
-            else if(stu.daysLeft < 0 || stu.status === 'fee_due') { badgeClass = 'text-red'; badgeText = `Due: ${Math.abs(stu.daysLeft)} Days`; }
+                triggerCelebrationFairyRain();
 
-            container.innerHTML += `
-                <a href="profile.html?code=${stu.code}" class="list-item">
-                    <img src="${stu.photo}" class="list-avatar">
-                    <div class="list-info"><h4>${stu.name}</h4><p>Code: ${stu.code} • Room: ${stu.room}</p></div>
-                    <div><span class="badge ${badgeClass}">${badgeText}</span></div>
-                </a>`;
+                gsap.to("#passcodePortal", {
+                    y: 40, opacity: 0, scale: 0.8, duration: 0.45, ease: "power3.in",
+                    onComplete: () => {
+                        document.getElementById("passcodePortal").remove();
+                        const surpriseCard = document.getElementById("surprisePortal");
+                        surpriseCard.classList.remove("pointer-events-none", "opacity-0", "scale-75");
+                        surpriseCard.classList.add("opacity-100", "scale-100", "pointer-events-auto");
+                        
+                        // 🚀 Smooth Auto-Redirection to Page 1 Welcome
+                        setTimeout(() => {
+                            gsap.to("body", {
+                                opacity: 0,
+                                duration: 0.8,
+                                onComplete: () => {
+                                    window.location.href = "page1-welcome.html";
+                                }
+                            });
+                        }, 2500);
+                    }
+                });
+            } else {
+                errorBox.innerText = "INVALID KEY! TRY AGAIN! 🔒";
+                inputField.value = "";
+                document.getElementById("heartDisplayOverlay").innerText = ""; 
+                gsap.fromTo("#passcodePortal", { x: -10 }, { x: 10, duration: 0.04, repeat: 4, yoyo: true });
+            }
+        }
+
+        function triggerCelebrationFairyRain() {
+            for (let i = 0; i < 45; i++) {
+                setTimeout(() => {
+                    touchParticles.push(new TouchSparkle(Math.random() * window.innerWidth, -20, ['🌸', '💖', '✨', '🌹'][Math.floor(Math.random() * 4)]));
+                }, i * 50);
+            }
+        }
+
+        function initAsynchronousLightingMatrix() {
+            const trackLayer = document.getElementById("asyncLightsMatrix");
+            for(let i=0; i<6; i++) {
+                const node = document.createElement("div");
+                node.className = "async-glow-node premium-gpu";
+                const size = Math.floor(Math.random() * 80) + 150;
+                node.style.left = `calc(${(i * 16) + Math.random() * 5}vw - ${size/2}px)`;
+                node.style.top = `${Math.floor(Math.random() * 40) + 10}px`;
+                node.style.width = `${size}px`; node.style.height = `${size}px`;
+                trackLayer.appendChild(node);
+                node.style.background = `radial-gradient(circle, rgba(244, 63, 94, 0.3) 0%, transparent 70%)`;
+            }
+            initGoldenDustMatrixEngine();
+        }
+
+        function initGoldenDustMatrixEngine() {
+            const dustBox = document.getElementById("goldDustMatrixContainer");
+            for(let i = 0; i < 30; i++) {
+                const singleParticle = document.createElement("div");
+                singleParticle.className = "gold-dust-node premium-gpu";
+                const dimension = Math.random() * 4 + 2; 
+                singleParticle.style.width = dimension + "px"; singleParticle.style.height = dimension + "px";
+                singleParticle.style.left = Math.random() * 100 + "vw"; singleParticle.style.top = Math.random() * 100 + "vh";
+                dustBox.appendChild(singleParticle);
+                gsap.to(singleParticle, { y: "-=" + (Math.random() * 120 + 80), opacity: 0, duration: Math.random() * 8 + 6, repeat: -1, ease: "sine.inOut" });
+            }
+        }
+
+        function processHeartTextFormatting(inputElement) {
+            inputElement.value = inputElement.value.replace(/[^0-9]/g, '');
+            let heartString = "";
+            for (let i = 0; i < inputElement.value.length; i++) heartString += "💖";
+            document.getElementById("heartDisplayOverlay").innerText = heartString;
+        }
+
+        const touchCanvas = document.getElementById('touchCanvas');
+        const tCtx = touchCanvas.getContext('2d');
+        let touchParticles = [];
+        touchCanvas.width = window.innerWidth; touchCanvas.height = window.innerHeight;
+
+        class TouchSparkle {
+            constructor(x, y, symbol = null) {
+                this.x = x; this.y = y; this.size = Math.random() * 12 + 12;
+                this.speedX = (Math.random() - 0.5) * 3; this.speedY = symbol ? Math.random() * 2 + 1 : (Math.random() - 0.5) * 3;
+                this.opacity = 1;
+                this.sym = symbol ? symbol : ['✨', '🌸', '💖'][Math.floor(Math.random() * 3)];
+            }
+            update() { this.x += this.speedX; this.y += this.speedY; this.opacity -= 0.015; }
+            draw() { tCtx.save(); tCtx.globalAlpha = this.opacity; tCtx.font = `${this.size}px serif`; tCtx.fillText(this.sym, this.x, this.y); tCtx.restore(); }
+        }
+
+        window.addEventListener('mousemove', (e) => { touchParticles.push(new TouchSparkle(e.clientX, e.clientY)); });
+        window.addEventListener('touchmove', (e) => { if(e.touches.length) touchParticles.push(new TouchSparkle(e.touches[0].clientX, e.touches[0].clientY)); });
+
+        function animateTouchTrail() {
+            tCtx.clearRect(0, 0, touchCanvas.width, touchCanvas.height);
+            for (let i = 0; i < touchParticles.length; i++) {
+                touchParticles[i].update(); touchParticles[i].draw();
+                if (touchParticles[i].opacity <= 0) { touchParticles.splice(i, 1); i--; }
+            }
+            requestAnimationFrame(animateTouchTrail);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initAsynchronousLightingMatrix();
+            animateTouchTrail();
         });
-    }
-
-    function updateMealsBreakdown() {
-        let b=0, l=0, d=0; todayAttendance.forEach(a => { let m = a.meal.toLowerCase(); if(m === 'breakfast') b++; else if(m === 'lunch') l++; else if(m === 'dinner') d++; });
-        document.getElementById('md-b').innerText = b; document.getElementById('md-l').innerText = l; document.getElementById('md-d').innerText = d;
-    }
-
-    function openSheet(id) { 
-        history.pushState({ modal: id }, id, "#" + id); 
-        document.getElementById(id).classList.add('active'); 
-        document.body.classList.add('modal-open');
-    }
-    
-    function closeSheet(id) {
-        if(history.state && history.state.modal === id) { history.back(); } 
-        else { document.getElementById(id).classList.remove('active'); document.body.classList.remove('modal-open'); }
-        if(id === 'sort-sheet') applySortAndFilter();
-    }
-    
-    function closeSheetOutside(e, id) { if(e.target.id === id) { closeSheet(id); } }
-
-    window.addEventListener('popstate', function(event) {
-        document.getElementById('meals-sheet').classList.remove('active');
-        document.getElementById('sort-sheet').classList.remove('active');
-        document.body.classList.remove('modal-open');
-    });
-
-    function setupSwipeToClose(sheetOverlayId, sheetContentId, headerId) {
-        const sheet = document.getElementById(sheetContentId);
-        const header = document.getElementById(headerId);
-        let startY = 0; let currentY = 0; let isDragging = false;
-
-        header.addEventListener('touchstart', (e) => { startY = e.touches[0].clientY; isDragging = true; sheet.style.transition = 'none'; }, {passive: true});
-        header.addEventListener('touchmove', (e) => {
-            if (!isDragging) return; currentY = e.touches[0].clientY; let deltaY = currentY - startY;
-            if (deltaY > 0) { e.preventDefault(); sheet.style.transform = `translateY(${deltaY}px)`; }
-        }, {passive: false});
-        header.addEventListener('touchend', (e) => {
-            if (!isDragging) return; isDragging = false; sheet.style.transition = 'transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1)';
-            let deltaY = currentY - startY;
-            if (deltaY > 60) { closeSheet(sheetOverlayId); setTimeout(() => { sheet.style.transform = ''; }, 400); } 
-            else { sheet.style.transform = ''; }
-        });
-    }
-
-    setupSwipeToClose('meals-sheet', 'meals-sheet-content', 'meals-header');
-    setupSwipeToClose('sort-sheet', 'sort-sheet-content', 'sort-header');
-</script>
-
-<!-- 🔥 REGISTER SERVICE WORKER 🔥 -->
-<script>
-    if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-            navigator.serviceWorker.register('sw.js')
-            .then(reg => console.log('Premium PWA Active!'))
-            .catch(err => console.log('PWA Setup Failed', err));
-        });
-    }
-</script>
+    </script>
 </body>
 </html>
