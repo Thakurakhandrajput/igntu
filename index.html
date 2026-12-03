@@ -1,386 +1,336 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>The Journey | Celestial Vault Portal</title>
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,700;0,800;1,600&family=Playfair+Display:ital,wght=0,700;0,900;1,600&display=swap" rel="stylesheet">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-
-    <style>
-        .font-luxury { font-family: 'Playfair Display', serif; }
-        .font-sans-premium { font-family: 'Plus Jakarta Sans', sans-serif; }
-        
-        .premium-gpu {
-            will-change: transform, opacity, filter;
-            transform: translateZ(0);
-            backface-visibility: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .animated-cosmic-bg {
-            background: radial-gradient(circle at 50% 35%, rgba(20, 12, 38, 0.95) 0%, rgba(6, 4, 14, 0.98) 60%, #020106 100%), 
-                        radial-gradient(circle at center, transparent 10%, rgba(0, 0, 0, 0.9) 100%);
-            position: relative;
-        }
-
-        /* Ambient Aura Pulsing for Flowers & Background */
-        @keyframes ambientBloom {
-            0%, 100% { filter: drop-shadow(0 0 25px rgba(244, 63, 94, 0.25)) brightness(1.1); }
-            50% { filter: drop-shadow(0 0 45px rgba(236, 72, 153, 0.45)) brightness(1.25); }
-        }
-
-        .original-center-bouquet {
-            position: absolute;
-            top: 50%; 
-            left: 50%;
-            transform: translate(-50%, -46%);
-            width: 88%;
-            max-width: 360px;
-            pointer-events: none;
-            z-index: 4; 
-            animation: ambientBloom 6s ease-in-out infinite;
-        }
-
-        .single-bulbs-garland {
-            position: absolute;
-            top: -22px;
-            left: 50%;
-            transform: translateX(-50%) scale(1.03);
-            width: 100%;
-            max-width: 460px;
-            height: auto;
-            pointer-events: none;
-            z-index: 30;
-            mix-blend-mode: screen;
-            filter: drop-shadow(0 10px 20px rgba(251, 191, 36, 0.3));
-        }
-
-        @keyframes safeStickerOrbit {
-            0% { top: 12%; left: 8%; transform: scale(1) rotate(0deg); }
-            25% { top: 14%; left: 65%; transform: scale(1.05) rotate(6deg); }
-            50% { top: 68%; left: 68%; transform: scale(0.95) rotate(-6deg); }
-            75% { top: 64%; left: 10%; transform: scale(1.03) rotate(4deg); }
-            100% { top: 12%; left: 8%; transform: scale(1) rotate(0deg); }
-        }
-        .animate-constrained-sticker {
-            position: fixed;
-            animation: safeStickerOrbit 20s linear infinite;
-        }
-
-        .animate-glass-platform {
-            animation: platformFloat 5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-        }
-        @keyframes platformFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
-        }
-
-        /* 💎 GLASS VAULT CARD */
-        .glass-vault-card {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(15, 10, 30, 0.55) 100%);
-            backdrop-filter: blur(28px);
-            -webkit-backdrop-filter: blur(28px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 
-                        inset 0 1px 0 rgba(255, 255, 255, 0.25),
-                        0 0 40px rgba(244, 63, 94, 0.15);
-        }
-
-        /* Cyberpunk Pink Neon Ring Glow */
-        .neon-input-glow {
-            background: rgba(4, 2, 10, 0.75);
-            border: 1px solid rgba(244, 63, 94, 0.3);
-            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), 0 0 15px rgba(244, 63, 94, 0.1);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .neon-input-glow:focus-within {
-            border-color: rgba(244, 63, 94, 0.8);
-            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), 0 0 25px rgba(244, 63, 94, 0.4);
-        }
-
-        .heart-mask {
-            -webkit-text-security: none;
-            color: #ff2a74 !important;
-            text-shadow: 0 0 18px rgba(255, 42, 116, 0.8);
-        }
-
-        .phone-container {
-            width: 100%;
-            max-width: 412px;
-            height: 100vh;
-            max-height: 892px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .async-glow-node {
-            position: absolute;
-            border-radius: 50%;
-            pointer-events: none;
-            mix-blend-mode: screen;
-            filter: blur(50px);
-            opacity: 0.6;
-        }
-        .gold-dust-node {
-            position: absolute;
-            background: radial-gradient(circle, rgba(253, 186, 116, 0.8) 0%, rgba(245, 158, 11, 0) 70%);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 2;
-        }
-
-        /* 👑 BOLD BIRTHDAY TEXT GLOW EFFECT */
-        .bday-title-glow {
-            text-shadow: 0 0 20px rgba(244, 63, 94, 0.6), 0 0 40px rgba(236, 72, 153, 0.4);
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday Anchal!</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@600&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff0f6;--ink:#3a1250;--pink:#e8386d;--gold:#f2a100;--card:#ffffff;--soft:#6d3f82}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b0830;--ink:#fff1d6;--pink:#ff5c93;--gold:#ffc23d;--card:#2e0f45;--soft:#d9b8ee}}
+:root[data-theme="dark"]{--bg:#1b0830;--ink:#fff1d6;--pink:#ff5c93;--gold:#ffc23d;--card:#2e0f45;--soft:#d9b8ee}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif}
+h1,h2,.disp{font-family:'Bagel Fat One','Arial Rounded MT Bold',system-ui,sans-serif;font-weight:400;margin:0;line-height:1.05}
+p{margin:0;line-height:1.5;color:var(--soft);font-weight:600}
+canvas{position:fixed;inset:0;pointer-events:none}
+#bg{z-index:0}#fx{z-index:7}
+.hide{display:none!important}
+button{font:inherit;font-weight:800;font-size:18px;padding:14px 30px;border:0;border-radius:999px;background:var(--pink);color:#fff;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.25);transition:transform .1s}
+button:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+button.gh{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--ink);font-size:15px;padding:9px 20px}
+button:focus-visible,.cake:focus-visible,.door:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+/* Happy Birthday watermark */
+#wm{position:fixed;left:50%;top:50%;width:170vmax;height:170vmax;transform:translate(-50%,-50%) rotate(-14deg);z-index:0;display:flex;flex-direction:column;justify-content:space-around;pointer-events:none;overflow:hidden}
+.row{white-space:nowrap;font-family:'Bagel Fat One',system-ui,sans-serif;font-size:clamp(48px,8vmax,104px);color:transparent;-webkit-text-stroke:2px var(--ink);opacity:.11;animation:mq 60s linear infinite;width:max-content}
+.row:nth-child(even){animation-direction:reverse;-webkit-text-stroke-color:var(--pink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+#pg{position:fixed;z-index:9;left:0;top:0;height:4px;width:0;background:var(--pink)}
+#mus{position:fixed;z-index:8;right:14px;top:calc(12px + env(safe-area-inset-top,0px));padding:8px 14px;font-size:20px;background:var(--card);color:var(--ink);box-shadow:none;border:2px solid var(--ink)}
+.scene{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.6vh,22px);text-align:center;padding:calc(54px + env(safe-area-inset-top,0px)) 20px calc(112px + env(safe-area-inset-bottom,0px));opacity:0;visibility:hidden;transform:scale(.95);transition:opacity .6s,transform .6s,visibility .6s}
+.scene.on{opacity:1;visibility:visible;transform:none}
+.scene.np{padding:calc(18px + env(safe-area-inset-top,0px)) 20px calc(18px + env(safe-area-inset-bottom,0px))}
+.scene.on>*:not(svg){animation:rise .8s cubic-bezier(.2,.9,.3,1) both}
+.scene.on>*:nth-child(2){animation-delay:.12s}.scene.on>*:nth-child(3){animation-delay:.24s}.scene.on>*:nth-child(4){animation-delay:.36s}.scene.on>*:nth-child(5){animation-delay:.48s}
+@keyframes rise{from{transform:translateY(26px);opacity:0}}
+h2.t{font-size:clamp(26px,7vw,38px)}
+.top{font-size:clamp(24px,6.5vw,38px)}
+svg.ted{width:clamp(80px,15vh,130px);height:auto;overflow:visible;flex:none}
+.bob{animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(2deg)}}
+.flip{transform:scaleX(-1)}
+/* lock */
+.pdots{display:flex;gap:14px}
+.pdots i{width:18px;height:18px;border-radius:50%;border:3px solid var(--ink)}
+.pdots i.fill{background:var(--pink);border-color:var(--pink)}
+.shake{animation:sh .45s!important}
+@keyframes sh{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.pad{display:grid;grid-template-columns:repeat(3,var(--k));gap:clamp(8px,1.8vh,14px);--k:clamp(52px,9vh,68px)}
+.pad button{width:var(--k);height:var(--k);padding:0;font-size:24px;border-radius:50%;background:var(--card);color:var(--ink);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+#msg{min-height:22px;color:var(--pink);font-weight:800}
+/* cake */
+#s1 h2{font-size:clamp(26px,7vw,40px);max-width:14ch}
+.cake{position:relative;width:260px;height:250px;cursor:pointer;flex:none}
+.t1,.t2,.plate{position:absolute;left:50%;transform:translateX(-50%)}
+.plate{bottom:0;width:296px;height:14px;border-radius:50%;background:var(--ink);opacity:.85}
+.t1{bottom:10px;width:260px;height:92px;background:var(--pink);border-radius:16px;box-shadow:inset 0 14px 0 rgba(255,255,255,.35);display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;color:#fff;font-family:'Bagel Fat One',system-ui,sans-serif;font-size:28px}
+.t2{bottom:102px;width:184px;height:66px;background:var(--gold);border-radius:14px;box-shadow:inset 0 12px 0 rgba(255,255,255,.4)}
+.candles{position:absolute;bottom:168px;left:50%;transform:translateX(-50%);display:flex;gap:18px}
+.c{display:block;position:relative;width:9px;height:40px;border-radius:3px;background:repeating-linear-gradient(45deg,#fff 0 6px,var(--pink) 6px 12px)}
+.f{position:absolute;top:-23px;left:-2px;width:13px;height:21px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 70%,#fff6b0,#ffb627 60%,#ff6a00);box-shadow:0 0 18px 6px rgba(255,182,39,.7);transform-origin:50% 100%;animation:fl .35s ease-in-out infinite alternate;transition:opacity .3s,transform .3s}
+.c:nth-child(2n) .f{animation-delay:.12s}
+@keyframes fl{from{transform:rotate(-4deg) scaleY(1)}to{transform:rotate(4deg) scaleY(1.12)}}
+.out .f{opacity:0;transform:scale(0);animation:none}
+.bl{position:fixed;bottom:-120px;width:46px;height:58px;border-radius:50% 50% 48% 48%;pointer-events:none;animation:up linear forwards;z-index:6}
+.bl::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:40px;background:var(--ink);opacity:.4}
+@keyframes up{to{transform:translateY(-130vh) translateX(var(--dx))}}
+/* hero */
+.nm{font-size:clamp(60px,22vw,150px);color:var(--pink);text-shadow:4px 4px 0 var(--gold)}
+.l{display:inline-block;animation:drop .8s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes drop{from{transform:translateY(-70px) rotate(-14deg);opacity:0}}
+.sub{max-width:28ch;font-size:17px}
+/* letter */
+.pw{position:relative;max-width:400px}
+.pw svg.ted{position:absolute;right:-8px;top:-58px;width:70px}
+.paper{background:#fff6e3;color:#3a1250;border-radius:6px;padding:22px 20px;transform:rotate(-1.2deg);box-shadow:8px 8px 0 var(--pink);font-family:'Caveat',cursive;font-size:clamp(20px,5.4vw,25px);line-height:1.32;display:flex;flex-direction:column;gap:8px;text-align:left}
+.paper p{color:inherit;font:inherit;opacity:0}
+.scene.on .paper p{animation:rise .9s both}
+.scene.on .paper p:nth-child(1){animation-delay:.5s}.scene.on .paper p:nth-child(2){animation-delay:1.8s}.scene.on .paper p:nth-child(3){animation-delay:4.6s}.scene.on .paper p:nth-child(4){animation-delay:8s}
+/* doors */
+.doors{display:flex;gap:12px}
+.door{position:relative;width:min(27vw,104px);height:min(36vh,176px);perspective:700px;cursor:pointer}
+.back{position:absolute;inset:0;background:var(--card);border:3px solid var(--ink);border-radius:52px 52px 6px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;font-size:13px;font-weight:800;line-height:1.25}
+.back b{font-size:34px}
+.panel{position:absolute;inset:0;border-radius:52px 52px 6px 6px;border:3px solid var(--ink);transform-origin:left center;transition:transform .8s cubic-bezier(.3,1.2,.5,1);display:flex;align-items:center;justify-content:center;font-family:'Bagel Fat One',system-ui,sans-serif;font-size:34px;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.25)}
+.panel::after{content:"";position:absolute;right:12px;top:55%;width:12px;height:12px;border-radius:50%;background:#ffe08a;border:2px solid var(--ink)}
+.door:nth-child(1) .panel{background:#ff5c93}.door:nth-child(2) .panel{background:#f2a100}.door:nth-child(3) .panel{background:#8e7dff}
+.door.open .panel{transform:rotateY(-108deg)}
+/* scratch */
+.sc{position:relative;width:280px;height:150px;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--card)}
+.sc .rv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:22px;padding:10px}
+.sc .rv b{font-size:40px;font-weight:400}
+#scv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;transition:opacity .6s;cursor:grab}
+#scv.gone{opacity:0;pointer-events:none}
+.sc{animation:none!important}
+/* bottom */
+#dots{position:fixed;z-index:8;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;gap:10px}
+#dots i{width:10px;height:10px;border-radius:50%;background:var(--ink);opacity:.25;transition:.3s}
+#dots i.on{opacity:1;background:var(--pink);transform:scale(1.35)}
+#skip{position:fixed;z-index:8;left:50%;transform:translateX(-50%);bottom:calc(52px + env(safe-area-inset-bottom,0px))}#skip:active{transform:translateX(-50%) translateY(4px)}
+.fins{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+@media (prefers-reduced-motion:reduce){.f,.l,.bob,.shake,.row,.scene.on>*:not(svg),.scene.on .paper p{animation:none}.paper p{opacity:1}.bl{display:none}.scene,.panel{transition:none}}
+</style>
 </head>
-<body id="masterBody" class="animated-cosmic-bg text-slate-100 font-sans-premium min-h-screen w-full flex items-center justify-center overflow-hidden relative select-none">
+<body>
+<audio id="au" src="hbd.mp3" loop preload="auto"></audio>
+<div id="wm" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ted" viewBox="0 0 120 140">
+<circle cx="30" cy="26" r="16" fill="#a86a3c"/><circle cx="90" cy="26" r="16" fill="#a86a3c"/><circle cx="30" cy="26" r="8" fill="#e8b48a"/><circle cx="90" cy="26" r="8" fill="#e8b48a"/>
+<ellipse cx="40" cy="132" rx="15" ry="9" fill="#a86a3c"/><ellipse cx="80" cy="132" rx="15" ry="9" fill="#a86a3c"/>
+<ellipse cx="60" cy="100" rx="34" ry="36" fill="#b8794a"/><ellipse cx="60" cy="104" rx="20" ry="22" fill="#e8b48a"/>
+<ellipse cx="25" cy="98" rx="11" ry="19" fill="#a86a3c" transform="rotate(18 25 98)"/><ellipse cx="95" cy="98" rx="11" ry="19" fill="#a86a3c" transform="rotate(-18 95 98)"/>
+<circle cx="60" cy="52" r="34" fill="#b8794a"/><ellipse cx="60" cy="64" rx="16" ry="12" fill="#e8b48a"/>
+<circle cx="40" cy="60" r="5" fill="#ff9aa8" opacity=".6"/><circle cx="80" cy="60" r="5" fill="#ff9aa8" opacity=".6"/>
+<circle cx="47" cy="46" r="4.5" fill="#3a1f12"/><circle cx="73" cy="46" r="4.5" fill="#3a1f12"/><circle cx="48.5" cy="44.5" r="1.4" fill="#fff"/><circle cx="74.5" cy="44.5" r="1.4" fill="#fff"/>
+<ellipse cx="60" cy="59" rx="6" ry="4.5" fill="#3a1f12"/><path d="M60 63v5M60 68q-5 5-10 1M60 68q5 5 10 1" stroke="#3a1f12" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M60 86l-15-9v18zM60 86l15-9v18z" fill="#ff5c93"/><circle cx="60" cy="86" r="4.5" fill="#ffc23d"/>
+</symbol></svg>
+<canvas id="bg"></canvas><canvas id="fx"></canvas>
+<div id="pg"></div>
+<button id="mus" aria-label="Music on or off">🔊</button>
 
-    <!-- DYNAMIC AMBIENT LIGHTING LAYER -->
-    <div id="asyncLightsMatrix" class="absolute inset-0 pointer-events-none z-0"></div>
-    <div id="goldDustMatrixContainer" class="absolute inset-0 pointer-events-none overflow-hidden z-10"></div>
+<section class="scene on np" id="s0">
+<svg class="ted bob" viewBox="0 0 120 140"><use href="#ted"/></svg>
+<h2 class="t">Shh, it’s a secret!</h2>
+<p>Enter the 4-digit code to open your gift.<br>Hint: ask the one who made this 😉 Keep your sound on 🔊</p>
+<div class="pdots" id="pd"><i></i><i></i><i></i><i></i></div>
+<div id="msg" aria-live="polite"></div>
+<div class="pad" id="pad">
+<button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+<button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+<button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+<button data-k="&lt;" aria-label="Delete">⌫</button><button data-k="0">0</button><span></span>
+</div>
+</section>
 
-    <!-- PRESERVED DECORATIVE ASSETS WITH AUTOMATIC FALLBACKS -->
-    <img src="images/bulbs-string.png" onerror="this.onerror=null; this.src='bulbs-string.png';" class="single-bulbs-garland premium-gpu" alt="Hanging Bulbs String">
-    <img src="images/lotus-bg.png" onerror="this.onerror=null; this.src='lotus-bg.png';" class="original-center-bouquet premium-gpu" alt="Original Center Bouquet">
+<section class="scene np" id="s1">
+<h2>Anchal, blow out the candles!</h2>
+<div class="cake" id="cake" role="button" tabindex="0" aria-label="Blow out the candles">
+<div class="candles"><i class="c"><b class="f"></b></i><i class="c"><b class="f"></b></i><i class="c"><b class="f"></b></i><i class="c"><b class="f"></b></i><i class="c"><b class="f"></b></i></div>
+<div class="t2"></div><div class="t1">Anchal</div><div class="plate"></div>
+</div>
+<button id="blow">Blow</button>
+</section>
 
-    <canvas id="touchCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
+<section class="scene" id="s2">
+<svg class="ted bob" viewBox="0 0 120 140"><use href="#ted"/></svg>
+<div class="disp top">Happy Birthday</div>
+<h1 class="nm" id="nm" aria-label="Anchal"></h1>
+<p class="sub">This day is all yours. Tap Next for a few surprises.</p>
+</section>
 
-    <!-- 🌸 FLOATING MASCOT STICKER LOOP -->
-    <div id="roamingDoll" onclick="handleDynamicStickerClicks()" class="animate-constrained-sticker w-20 h-28 cursor-pointer select-none z-50 premium-gpu filter drop-shadow-[0_12px_25px_rgba(244,63,94,0.35)]">
-        <img id="mascotDynamicImg" src="images/mascot.png" onerror="handleMascotLoadError(this)" class="w-full h-full object-contain" alt="Cute Mascot Doll">
-        <div id="dollBubble" class="absolute -top-11 left-1/2 -translate-x-1/2 bg-slate-900/90 backdrop-blur-md border border-pink-500/30 py-1 px-3 rounded-xl shadow-lg text-[9px] font-extrabold text-pink-300 tracking-wide scale-100 transition-all duration-300 whitespace-nowrap">
-            Tap for Today's Key! 🔑🌸
-        </div>
-    </div>
+<section class="scene" id="s3">
+<h2 class="t">A little letter</h2>
+<div class="pw">
+<svg class="ted bob" viewBox="0 0 120 140"><use href="#ted"/></svg>
+<div class="paper">
+<p>Dear Anchal,</p>
+<p>Stay exactly the way you are. Your smile and your company make everyone’s day a little better.</p>
+<p>May this new year bring fresh chances, bigger dreams and plenty of joy. Whatever you wish for, may it find you.</p>
+<p>With lots of love,<br>Yours always</p>
+</div></div>
+</section>
 
-    <!-- 📱 MAIN PORTABLE FRAME CONTAINMENT -->
-    <div class="phone-container relative z-20 px-4">
-        <div id="magneticWrapper" class="w-full flex flex-col items-center justify-center relative premium-gpu animate-glass-platform py-4">
-            
-            <!-- MODULE 1: PASSCODE INPUT PORTAL -->
-            <div id="passcodePortal" class="w-full rounded-[2.5rem] p-7 text-center relative premium-gpu glass-vault-card transition-all duration-500">
-                <div class="flex items-center justify-center gap-2 mb-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-pink-500 animate-ping"></span>
-                    <span class="text-[9px] font-extrabold tracking-[0.5em] text-pink-400 uppercase">CELESTIAL VAULT ACCESS</span>
-                </div>
-                
-                <h1 class="font-luxury font-black text-3xl text-transparent bg-clip-text bg-gradient-to-r from-white via-pink-100 to-rose-300 mb-6 tracking-tight drop-shadow-sm">
-                    Decrypt Your Sky ☁️
-                </h1>
-                
-                <div class="relative w-full mb-5 neon-input-glow rounded-2xl p-1">
-                    <div id="heartDisplayOverlay" class="absolute inset-0 flex items-center justify-center text-2xl font-bold tracking-[0.45em] pointer-events-none heart-mask text-center w-full z-10 select-none"></div>
-                    <input type="text" id="secretInput" pattern="[0-9]*" inputmode="numeric" maxlength="4" placeholder="••••" oninput="processHeartTextFormatting(this)"
-                        class="w-full text-center text-2xl font-bold tracking-[0.45em] py-3.5 bg-transparent focus:outline-none opacity-100 text-transparent select-none caret-pink-500 font-sans-premium relative z-0 placeholder-slate-600 transition-all duration-300" style="-webkit-text-fill-color: transparent; -webkit-user-select: none;" />
-                </div>
-                
-                <button onclick="verifySecretCode()" class="w-full bg-gradient-to-r from-pink-500 via-rose-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-extrabold tracking-[0.25em] text-[10px] py-4 rounded-xl shadow-[0_10px_25px_rgba(244,63,94,0.4)] border border-white/20 active:scale-[0.98] transition-all duration-200 premium-gpu">
-                    INITIALIZE UNIVERSE 🚀
-                </button>
-                <p id="errorFeedback" class="text-[9px] text-rose-400 font-extrabold mt-3 h-3 tracking-wider uppercase drop-shadow"></p>
-            </div>
+<section class="scene" id="s4">
+<h2 class="t">Pick a door, any door</h2>
+<div class="doors">
+<div class="door" tabindex="0" role="button" aria-label="Door 1"><div class="back"><b>🧸</b>A giant teddy hug</div><div class="panel">1</div></div>
+<div class="door" tabindex="0" role="button" aria-label="Door 2"><div class="back"><b>🍰</b>A treat of your choice, on me</div><div class="panel">2</div></div>
+<div class="door" tabindex="0" role="button" aria-label="Door 3"><div class="back"><b>🌟</b>Every wish you make comes true</div><div class="panel">3</div></div>
+</div>
+<p>Tap each door to open it. You can open all three!</p>
+</section>
 
-            <!-- MODULE 2: BOLD "HAPPY BIRTHDAY BETTUU" CARD (TIMER REMOVED) -->
-            <div id="surprisePortal" class="w-full rounded-[2.5rem] p-7 text-center absolute z-20 premium-gpu opacity-0 scale-75 pointer-events-none transition-all duration-500 glass-vault-card flex flex-col items-center justify-center min-h-[320px]">
-                
-                <span class="text-[10px] font-extrabold tracking-[0.5em] text-pink-400 uppercase block mb-3 animate-pulse">
-                    ✨ GALAXY UNLOCKED ✨
-                </span>
-                
-                <div class="bg-slate-950/60 border border-pink-500/20 rounded-3xl p-6 my-2 text-center w-full shadow-2xl relative overflow-hidden">
-                    <div class="absolute -top-10 -left-10 w-24 h-24 bg-pink-500/10 rounded-full blur-2xl"></div>
-                    <div class="absolute -bottom-10 -right-10 w-24 h-24 bg-purple-500/10 rounded-full blur-2xl"></div>
+<section class="scene" id="s5">
+<h2 class="t">Scratch &amp; win</h2>
+<div class="sc"><div class="rv"><b>🎁</b>You’ve won a day full of happiness!</div><canvas id="scv" width="560" height="300"></canvas></div>
+<p>Use your finger to scratch the silver.</p>
+</section>
 
-                    <h1 class="font-luxury font-black text-3xl sm:text-4xl leading-tight text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-rose-400 to-purple-300 tracking-tight bday-title-glow py-2">
-                        HAPPY BIRTHDAY BETTUU! 🎉🎂
-                    </h1>
-                    
-                    <div class="w-12 h-1 bg-gradient-to-r from-pink-500 to-purple-500 mx-auto my-3 rounded-full"></div>
+<section class="scene" id="s6">
+<svg class="ted bob" viewBox="0 0 120 140"><use href="#ted"/></svg>
+<div class="disp top">Happy Birthday, Anchal!</div>
+<p>Wishing you a year as sweet as your smile.</p>
+<div class="fins"><button id="fw">More fireworks</button></div>
+</section>
 
-                    <p class="text-xs font-bold text-slate-200 leading-relaxed tracking-wide px-2 mt-2">
-                        Welcome to your ultimate magical space! Opening your world in just a second... ❤️✨
-                    </p>
-                </div>
+<div id="dots" class="hide"><i></i><i></i><i></i><i></i><i></i></div>
+<button id="skip" class="hide">Next</button>
 
-            </div>
+<script>
+const NAME='Anchal',CODE='1432',LAST=6;
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const bg=$('#bg'),fx=$('#fx'),b=bg.getContext('2d'),f=fx.getContext('2d');
+let W,H,t=0,ps=[],idx=0,tm,sk;
+function rs(){W=bg.width=fx.width=innerWidth;H=bg.height=fx.height=innerHeight}rs();addEventListener('resize',rs);
+const cols=['#ff5c93','#ffc23d','#7fe3c4','#b79bff','#ff8a4c'];
+const rc=['rgba(255,92,147,.35)','rgba(255,194,61,.3)','rgba(183,155,255,.3)','rgba(127,227,196,.25)'];
+const petals=Array.from({length:rm?0:24},(_,i)=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:6+Math.random()*8,v:.4+Math.random()*.8,sw:Math.random()*6,r:Math.random()*6,c:i%2?'#ff8a4c':'#ffc23d'}));
+function burst(x,y,n){n=rm?Math.round(n/3):n;for(let i=0;i<n;i++){const a=Math.random()*6.283,s=4+Math.random()*9;ps.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-5,r:3+Math.random()*4,c:cols[i%5],l:120+Math.random()*60,rot:Math.random()*6})}}
+function frame(){
+  if(!rm)t+=.008;
+  b.clearRect(0,0,W,H);
+  rc.forEach((c,i)=>{b.beginPath();for(let x=0;x<=W;x+=12){const y=H*(.22+i*.19)+Math.sin(x/(140+i*40)+t*(1+i*.3)+i)*40+Math.sin(x/70-t*1.4)*14;x?b.lineTo(x,y):b.moveTo(x,y)}b.strokeStyle=c;b.lineWidth=18-i*3;b.lineCap='round';b.stroke()});
+  for(const p of petals){p.y+=p.v;p.x+=Math.sin(p.sw+=.02)*.6;p.r+=.02;if(p.y>H+20){p.y=-20;p.x=Math.random()*W}
+    b.save();b.translate(p.x,p.y);b.rotate(p.r);b.fillStyle=p.c;b.globalAlpha=.85;b.beginPath();b.ellipse(0,0,p.s,p.s/2.2,0,0,6.3);b.fill();b.restore()}
+  f.clearRect(0,0,W,H);ps=ps.filter(p=>p.l>0);
+  for(const p of ps){p.vy+=.18;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.l--;p.rot+=.2;f.save();f.globalAlpha=Math.min(1,p.l/40);f.translate(p.x,p.y);f.rotate(p.rot);f.fillStyle=p.c;f.fillRect(-p.r,-p.r/2,p.r*2,p.r);f.restore()}
+  requestAnimationFrame(frame);
+}
+frame();
 
-        </div>
-    </div>
+/* watermark rows */
+$('#wm').innerHTML=Array.from({length:9},()=>'<div class="row">'+'Happy Birthday Anchal ✦ '.repeat(10)+'</div>').join('');
 
-    <script>
-        const SECRET_KEY = "2910";
-        let isPasswordResolved = false;
-        let dollTapsCount = 0;
+/* music: hbd.mp3 from the same folder; falls back to a built-in tune if the file is missing */
+const au=$('#au');let ac,mg,muted=false,started=false,mode='';
+const N=[[261.63,.75],[261.63,.25],[293.66,1],[261.63,1],[349.23,1],[329.63,2],[261.63,.75],[261.63,.25],[293.66,1],[261.63,1],[392,1],[349.23,2],[261.63,.75],[261.63,.25],[523.25,1],[440,1],[349.23,1],[329.63,1],[293.66,1],[466.16,.75],[466.16,.25],[440,1],[349.23,1],[392,1],[349.23,2]];
+function note(fq,at,L){
+  const o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain(),g2=ac.createGain();
+  o.type='triangle';o2.type='sine';o.frequency.value=fq;o2.frequency.value=fq*2;g2.gain.value=.3;
+  o.connect(g);o2.connect(g2);g2.connect(g);g.connect(mg);
+  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(1,at+.03);g.gain.exponentialRampToValueAtTime(.001,at+L*.95);
+  o.start(at);o2.start(at);o.stop(at+L);o2.stop(at+L);
+}
+function loop(){
+  let at=ac.currentTime+.1;
+  N.forEach(([fq,d])=>{note(fq,at,d*.5);at+=d*.5});
+  setTimeout(loop,(at-ac.currentTime+2.5)*1000);
+}
+function synth(){
+  mode='syn';
+  try{
+    ac=new(window.AudioContext||window.webkitAudioContext)();
+    mg=ac.createGain();mg.gain.value=muted?0:.15;
+    const dl=ac.createDelay(),fb=ac.createGain();dl.delayTime.value=.32;fb.gain.value=.35;
+    mg.connect(ac.destination);mg.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(ac.destination);
+    loop();
+  }catch(e){ac=null}
+}
+function startMusic(){
+  if(started){if(mode==='au')au.play().catch(()=>{});else if(ac&&ac.state==='suspended')ac.resume();return}
+  started=true;au.volume=.8;au.muted=muted;
+  au.play().then(()=>{mode='au'}).catch(synth);
+}
+au.addEventListener('error',()=>{if(mode!=='syn'&&started)synth()});
+addEventListener('pointerdown',startMusic,{once:true});
+addEventListener('keydown',startMusic,{once:true});
+$('#mus').onclick=e=>{e.stopPropagation();startMusic();muted=!muted;au.muted=muted;if(mg)mg.gain.value=muted?0:.15;$('#mus').textContent=muted?'🔇':'🔊'};
 
-        function handleMascotLoadError(imgObj) {
-            const currentSrc = imgObj.src;
-            if (currentSrc.includes('images/')) {
-                imgObj.src = currentSrc.replace('images/', '');
-            }
-        }
+function balloons(){
+  for(let i=0;i<16;i++){
+    const e=document.createElement('div');e.className='bl';
+    e.style.left=Math.random()*92+'%';e.style.background=cols[i%5];
+    e.style.setProperty('--dx',(Math.random()*80-40)+'px');
+    e.style.animationDuration=(5+Math.random()*4)+'s';e.style.animationDelay=(Math.random()*1.2)+'s';
+    document.body.appendChild(e);setTimeout(()=>e.remove(),11000);
+  }
+}
+function fireworks(){let n=0;const id=setInterval(()=>{burst(W*(.15+Math.random()*.7),H*(.15+Math.random()*.45),70);if(++n>=10)clearInterval(id)},380)}
 
-        function setMascotImage(fileName) {
-            const targetImg = document.getElementById('mascotDynamicImg');
-            targetImg.src = `images/${fileName}`;
-            targetImg.onerror = function() {
-                this.onerror = null;
-                this.src = fileName;
-            };
-        }
+/* story flow: timed scenes advance by themselves */
+const DUR={};
+function show(i){
+  clearTimeout(tm);clearTimeout(sk);idx=i;
+  $$('.scene').forEach((s,k)=>s.classList.toggle('on',k===i));
+  $$('#dots i').forEach((d,k)=>d.classList.toggle('on',k===i-2));
+  $('#dots').classList.toggle('hide',i<2);
+  $('#skip').classList.toggle('hide',i<2);$('#skip').textContent=i===LAST?'Replay':'Next';
+  const pg=$('#pg');pg.style.transition='none';pg.style.width='0';
+  if(DUR[i]){void pg.offsetWidth;pg.style.transition='width '+DUR[i]+'ms linear';pg.style.width='100%';tm=setTimeout(()=>show(i+1),DUR[i])}
+  if(i===2)$('#nm').innerHTML=[...NAME].map((c,k)=>'<span class="l" style="animation-delay:'+(k*.09)+'s">'+c+'</span>').join('');
+  if(i===2)burst(W/2,H*.4,70);
+  if(i===4)$$('.door').forEach(d=>d.classList.remove('open'));
+  if(i===LAST){burst(W/2,H*.4,100);setTimeout(fireworks,500)}
+}
+$('#skip').onclick=()=>show(idx===LAST?2:idx+1);
+$('#fw').onclick=fireworks;
 
-        function handleDynamicStickerClicks() {
-            const bubble = document.getElementById("dollBubble");
-            const dollNode = document.getElementById("roamingDoll");
-            
-            gsap.fromTo(dollNode, { scale: 0.9, rotation: -8 }, { scale: 1.08, rotation: 8, duration: 0.3, ease: "back.out(1.5)" });
+/* passcode */
+let ent='';
+function key(v){
+  if(idx!==0||(ent.length>3&&v!=='<'))return;
+  ent=v==='<'?ent.slice(0,-1):ent+v;$('#msg').textContent='';
+  $$('#pd i').forEach((d,k)=>d.classList.toggle('fill',k<ent.length));
+  if(ent.length===4){
+    if(ent===CODE){burst(W/2,H*.4,80);setTimeout(()=>show(1),600)}
+    else{const p=$('#pd');p.classList.add('shake');$('#msg').textContent='Oops, that’s not it. Try again!';
+      setTimeout(()=>{p.classList.remove('shake');ent='';$$('#pd i').forEach(d=>d.classList.remove('fill'))},500)}
+  }
+}
+$('#pad').addEventListener('click',e=>{const k=e.target.closest('button');if(k)key(k.dataset.k)});
+addEventListener('keydown',e=>{if(idx!==0)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('<')});
 
-            if (!isPasswordResolved) {
-                dollTapsCount++;
-                if (dollTapsCount === 1) {
-                    setMascotImage("mascot_confused.png");
-                    bubble.innerText = "Hehe, looking for today's code? 😜";
-                } else if (dollTapsCount === 2) {
-                    bubble.innerText = "One more tap and I'll spill! 🤫🌸";
-                } else if (dollTapsCount >= 3) {
-                    setMascotImage("mascot_happy.png");
-                    bubble.innerText = `Today's Key is ${SECRET_KEY}! 🔑✨`;
-                    setTimeout(() => { 
-                        setMascotImage("mascot.png"); 
-                        bubble.innerText = "Tap for Today's Key! 🔑🌸";
-                        dollTapsCount = 0; 
-                    }, 5000);
-                }
-            } else {
-                setMascotImage("mascot_excited.png");
-                bubble.innerText = "Warping to your universe! 🥰🚀";
-            }
-        }
+/* cake */
+function blow(){
+  const ck=$('#cake');if(ck.classList.contains('out'))return;
+  ck.classList.add('out');$('#blow').classList.add('hide');
+  burst(W/2,H*.35,120);
+  setTimeout(()=>burst(W*.2,H*.5,80),250);
+  setTimeout(()=>burst(W*.8,H*.5,80),450);
+  balloons();
+  setTimeout(()=>show(2),2000);
+}
+$('#blow').onclick=blow;$('#cake').onclick=blow;
+$('#cake').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();blow()}});
 
-        function verifySecretCode() {
-            const inputField = document.getElementById('secretInput');
-            const errorBox = document.getElementById('errorFeedback');
+/* doors */
+$$('.door').forEach(d=>{
+  const go=()=>{
+    if(d.classList.contains('open'))return;
+    d.classList.add('open');const r=d.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,40);
+  };
+  d.onclick=go;d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+});
 
-            if (inputField.value.trim() === SECRET_KEY) {
-                isPasswordResolved = true;
-                
-                setMascotImage("mascot_happy.png");
-                document.getElementById("dollBubble").innerText = "YAY! Access Granted! 😍🎉";
-
-                triggerCelebrationFairyRain();
-
-                gsap.to("#passcodePortal", {
-                    y: 40, opacity: 0, scale: 0.8, duration: 0.45, ease: "power3.in",
-                    onComplete: () => {
-                        document.getElementById("passcodePortal").remove();
-                        const surpriseCard = document.getElementById("surprisePortal");
-                        surpriseCard.classList.remove("pointer-events-none", "opacity-0", "scale-75");
-                        surpriseCard.classList.add("opacity-100", "scale-100", "pointer-events-auto");
-                        
-                        // 🚀 Smooth Auto-Redirection to Page 1 Welcome
-                        setTimeout(() => {
-                            gsap.to("body", {
-                                opacity: 0,
-                                duration: 0.8,
-                                onComplete: () => {
-                                    window.location.href = "page1-welcome.html";
-                                }
-                            });
-                        }, 2500);
-                    }
-                });
-            } else {
-                errorBox.innerText = "INVALID KEY! TRY AGAIN! 🔒";
-                inputField.value = "";
-                document.getElementById("heartDisplayOverlay").innerText = ""; 
-                gsap.fromTo("#passcodePortal", { x: -10 }, { x: 10, duration: 0.04, repeat: 4, yoyo: true });
-            }
-        }
-
-        function triggerCelebrationFairyRain() {
-            for (let i = 0; i < 45; i++) {
-                setTimeout(() => {
-                    touchParticles.push(new TouchSparkle(Math.random() * window.innerWidth, -20, ['🌸', '💖', '✨', '🌹'][Math.floor(Math.random() * 4)]));
-                }, i * 50);
-            }
-        }
-
-        function initAsynchronousLightingMatrix() {
-            const trackLayer = document.getElementById("asyncLightsMatrix");
-            for(let i=0; i<6; i++) {
-                const node = document.createElement("div");
-                node.className = "async-glow-node premium-gpu";
-                const size = Math.floor(Math.random() * 80) + 150;
-                node.style.left = `calc(${(i * 16) + Math.random() * 5}vw - ${size/2}px)`;
-                node.style.top = `${Math.floor(Math.random() * 40) + 10}px`;
-                node.style.width = `${size}px`; node.style.height = `${size}px`;
-                trackLayer.appendChild(node);
-                node.style.background = `radial-gradient(circle, rgba(244, 63, 94, 0.3) 0%, transparent 70%)`;
-            }
-            initGoldenDustMatrixEngine();
-        }
-
-        function initGoldenDustMatrixEngine() {
-            const dustBox = document.getElementById("goldDustMatrixContainer");
-            for(let i = 0; i < 30; i++) {
-                const singleParticle = document.createElement("div");
-                singleParticle.className = "gold-dust-node premium-gpu";
-                const dimension = Math.random() * 4 + 2; 
-                singleParticle.style.width = dimension + "px"; singleParticle.style.height = dimension + "px";
-                singleParticle.style.left = Math.random() * 100 + "vw"; singleParticle.style.top = Math.random() * 100 + "vh";
-                dustBox.appendChild(singleParticle);
-                gsap.to(singleParticle, { y: "-=" + (Math.random() * 120 + 80), opacity: 0, duration: Math.random() * 8 + 6, repeat: -1, ease: "sine.inOut" });
-            }
-        }
-
-        function processHeartTextFormatting(inputElement) {
-            inputElement.value = inputElement.value.replace(/[^0-9]/g, '');
-            let heartString = "";
-            for (let i = 0; i < inputElement.value.length; i++) heartString += "💖";
-            document.getElementById("heartDisplayOverlay").innerText = heartString;
-        }
-
-        const touchCanvas = document.getElementById('touchCanvas');
-        const tCtx = touchCanvas.getContext('2d');
-        let touchParticles = [];
-        touchCanvas.width = window.innerWidth; touchCanvas.height = window.innerHeight;
-
-        class TouchSparkle {
-            constructor(x, y, symbol = null) {
-                this.x = x; this.y = y; this.size = Math.random() * 12 + 12;
-                this.speedX = (Math.random() - 0.5) * 3; this.speedY = symbol ? Math.random() * 2 + 1 : (Math.random() - 0.5) * 3;
-                this.opacity = 1;
-                this.sym = symbol ? symbol : ['✨', '🌸', '💖'][Math.floor(Math.random() * 3)];
-            }
-            update() { this.x += this.speedX; this.y += this.speedY; this.opacity -= 0.015; }
-            draw() { tCtx.save(); tCtx.globalAlpha = this.opacity; tCtx.font = `${this.size}px serif`; tCtx.fillText(this.sym, this.x, this.y); tCtx.restore(); }
-        }
-
-        window.addEventListener('mousemove', (e) => { touchParticles.push(new TouchSparkle(e.clientX, e.clientY)); });
-        window.addEventListener('touchmove', (e) => { if(e.touches.length) touchParticles.push(new TouchSparkle(e.touches[0].clientX, e.touches[0].clientY)); });
-
-        function animateTouchTrail() {
-            tCtx.clearRect(0, 0, touchCanvas.width, touchCanvas.height);
-            for (let i = 0; i < touchParticles.length; i++) {
-                touchParticles[i].update(); touchParticles[i].draw();
-                if (touchParticles[i].opacity <= 0) { touchParticles.splice(i, 1); i--; }
-            }
-            requestAnimationFrame(animateTouchTrail);
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            initAsynchronousLightingMatrix();
-            animateTouchTrail();
-        });
-    </script>
+/* scratch card */
+(function(){
+  const c=$('#scv'),x=c.getContext('2d');x.scale(2,2);
+  const g=x.createLinearGradient(0,0,280,150);g.addColorStop(0,'#d9dce3');g.addColorStop(.5,'#a3a9b5');g.addColorStop(1,'#d3d6dd');
+  x.fillStyle=g;x.fillRect(0,0,280,150);
+  for(let i=0;i<70;i++){x.fillStyle='rgba(255,255,255,'+(Math.random()*.5)+')';x.fillRect(Math.random()*280,Math.random()*150,2,2)}
+  x.fillStyle='#5b6170';x.font='28px "Bagel Fat One",system-ui,sans-serif';x.textAlign='center';x.fillText('Scratch here',140,86);
+  x.globalCompositeOperation='destination-out';
+  let down=false,n=0,done=false;
+  function pos(e){const r=c.getBoundingClientRect();return[(e.clientX-r.left)*280/r.width,(e.clientY-r.top)*150/r.height]}
+  function sc(e){if(!down||done)return;const[p,q]=pos(e);x.beginPath();x.arc(p,q,20,0,6.3);x.fill();
+    if(++n%6===0){const d=x.getImageData(0,0,560,300).data;let k=0,tot=0;for(let i=3;i<d.length;i+=64){tot++;if(d[i]<20)k++}
+      if(k/tot>.5){done=true;c.classList.add('gone');burst(W/2,H*.45,120);setTimeout(()=>burst(W*.25,H*.4,60),250);setTimeout(()=>burst(W*.75,H*.4,60),450)}}}
+  c.addEventListener('pointerdown',e=>{down=true;c.setPointerCapture(e.pointerId);sc(e)});
+  c.addEventListener('pointermove',sc);
+  c.addEventListener('pointerup',()=>down=false);c.addEventListener('pointercancel',()=>down=false);
+})();
+</script>
 </body>
 </html>
