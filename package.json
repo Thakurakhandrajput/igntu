@@ -1,0 +1,22 @@
+{
+  "name": "birthday",
+  "version": "1.0.0",
+  "description": "A customizable, animated birthday greeting website.",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8081"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayusharma/birthday.git"
+  },
+  "keywords": [
+    "Birthday"
+  ],
+  "author": "Ayush Sharma",
+  "license": "WTFPL",
+  "bugs": {
+    "url": "https://github.com/ayusharma/birthday/issues"
+  },
+  "homepage": "https://github.com/ayusharma/birthday#readme"
+}
