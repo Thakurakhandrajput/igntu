@@ -1,93 +1,201 @@
-const requestedName = new URLSearchParams(window.location.search).get("name");
-const recipientName = requestedName?.trim().slice(0, 40);
+$(window).load(function(){
+	$('.loading').fadeOut('fast');
+	$('.container').fadeIn('fast');
+});
+$('document').ready(function(){
+		var vw;
+		$(window).resize(function(){
+			 vw = $(window).width()/2;
+			$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
+			$('#b11').animate({top:240, left: vw-350},500);
+			$('#b22').animate({top:240, left: vw-250},500);
+			$('#b33').animate({top:240, left: vw-150},500);
+			$('#b44').animate({top:240, left: vw-50},500);
+			$('#b55').animate({top:240, left: vw+50},500);
+			$('#b66').animate({top:240, left: vw+150},500);
+			$('#b77').animate({top:240, left: vw+250},500);
+		});
 
-if (recipientName) {
-  document.querySelectorAll(".recipient-name").forEach((element) => {
-    element.textContent = recipientName;
-  });
-  document.title = `Happy Birthday ${recipientName}!`;
-}
+	$('#turn_on').click(function(){
+		$('#bulb_yellow').addClass('bulb-glow-yellow');
+		$('#bulb_red').addClass('bulb-glow-red');
+		$('#bulb_blue').addClass('bulb-glow-blue');
+		$('#bulb_green').addClass('bulb-glow-green');
+		$('#bulb_pink').addClass('bulb-glow-pink');
+		$('#bulb_orange').addClass('bulb-glow-orange');
+		$('body').addClass('peach');
+		$(this).fadeOut('slow').delay(5000).promise().done(function(){
+			$('#play').fadeIn('slow');
+		});
+	});
+	$('#play').click(function(){
+		var audio = $('.song')[0];
+        audio.play();
+        $('#bulb_yellow').addClass('bulb-glow-yellow-after');
+		$('#bulb_red').addClass('bulb-glow-red-after');
+		$('#bulb_blue').addClass('bulb-glow-blue-after');
+		$('#bulb_green').addClass('bulb-glow-green-after');
+		$('#bulb_pink').addClass('bulb-glow-pink-after');
+		$('#bulb_orange').addClass('bulb-glow-orange-after');
+		$('body').css('backgroud-color','#FFF');
+		$('body').addClass('peach-after');
+		$(this).fadeOut('slow').delay(6000).promise().done(function(){
+			$('#bannar_coming').fadeIn('slow');
+		});
+	});
 
-const status = document.querySelector("#status");
-const song = document.querySelector(".birthday-song");
-const musicButton = document.querySelector("#play");
-const cake = document.querySelector(".cake");
-const balloonStage = document.querySelector(".balloon-stage");
+	$('#bannar_coming').click(function(){
+		$('.bannar').addClass('bannar-come');
+		$(this).fadeOut('slow').delay(6000).promise().done(function(){
+			$('#balloons_flying').fadeIn('slow');
+		});
+	});
 
-function revealButton(id) {
-  document.querySelector(`#${id}`).hidden = false;
-}
+	function loopOne() {
+		var randleft = 1000*Math.random();
+		var randtop = 500*Math.random();
+		$('#b1').animate({left:randleft,bottom:randtop},10000,function(){
+			loopOne();
+		});
+	}
+	function loopTwo() {
+		var randleft = 1000*Math.random();
+		var randtop = 500*Math.random();
+		$('#b2').animate({left:randleft,bottom:randtop},10000,function(){
+			loopTwo();
+		});
+	}
+	function loopThree() {
+		var randleft = 1000*Math.random();
+		var randtop = 500*Math.random();
+		$('#b3').animate({left:randleft,bottom:randtop},10000,function(){
+			loopThree();
+		});
+	}
+	function loopFour() {
+		var randleft = 1000*Math.random();
+		var randtop = 500*Math.random();
+		$('#b4').animate({left:randleft,bottom:randtop},10000,function(){
+			loopFour();
+		});
+	}
+	function loopFive() {
+		var randleft = 1000*Math.random();
+		var randtop = 500*Math.random();
+		$('#b5').animate({left:randleft,bottom:randtop},10000,function(){
+			loopFive();
+		});
+	}
 
-document.querySelector("#turn_on").addEventListener("click", (event) => {
-  document.body.classList.add("lights-on");
-  document.querySelectorAll(".light-bulb").forEach((bulb) => {
-    bulb.classList.add("is-glowing");
-  });
-  event.currentTarget.hidden = true;
-  revealButton("play");
-  status.textContent = "The lights are on. Now let’s add a little music.";
+	function loopSix() {
+		var randleft = 1000*Math.random();
+		var randtop = 500*Math.random();
+		$('#b6').animate({left:randleft,bottom:randtop},10000,function(){
+			loopSix();
+		});
+	}
+	function loopSeven() {
+		var randleft = 1000*Math.random();
+		var randtop = 500*Math.random();
+		$('#b7').animate({left:randleft,bottom:randtop},10000,function(){
+			loopSeven();
+		});
+	}
+
+	$('#balloons_flying').click(function(){
+		$('.balloon-border').animate({top:-500},8000);
+		$('#b1,#b4,#b5,#b7').addClass('balloons-rotate-behaviour-one');
+		$('#b2,#b3,#b6').addClass('balloons-rotate-behaviour-two');
+		// $('#b3').addClass('balloons-rotate-behaviour-two');
+		// $('#b4').addClass('balloons-rotate-behaviour-one');
+		// $('#b5').addClass('balloons-rotate-behaviour-one');
+		// $('#b6').addClass('balloons-rotate-behaviour-two');
+		// $('#b7').addClass('balloons-rotate-behaviour-one');
+		loopOne();
+		loopTwo();
+		loopThree();
+		loopFour();
+		loopFive();
+		loopSix();
+		loopSeven();
+		
+		$(this).fadeOut('slow').delay(5000).promise().done(function(){
+			$('#cake_fadein').fadeIn('slow');
+		});
+	});	
+
+	$('#cake_fadein').click(function(){
+		$('.cake').fadeIn('slow');
+		$(this).fadeOut('slow').delay(3000).promise().done(function(){
+			$('#light_candle').fadeIn('slow');
+		});
+	});
+
+	$('#light_candle').click(function(){
+		$('.fuego').fadeIn('slow');
+		$(this).fadeOut('slow').promise().done(function(){
+			$('#wish_message').fadeIn('slow');
+		});
+	});
+
+		
+	$('#wish_message').click(function(){
+		 vw = $(window).width()/2;
+
+		$('#b1,#b2,#b3,#b4,#b5,#b6,#b7').stop();
+		$('#b1').attr('id','b11');
+		$('#b2').attr('id','b22')
+		$('#b3').attr('id','b33')
+		$('#b4').attr('id','b44')
+		$('#b5').attr('id','b55')
+		$('#b6').attr('id','b66')
+		$('#b7').attr('id','b77')
+		$('#b11').animate({top:240, left: vw-350},500);
+		$('#b22').animate({top:240, left: vw-250},500);
+		$('#b33').animate({top:240, left: vw-150},500);
+		$('#b44').animate({top:240, left: vw-50},500);
+		$('#b55').animate({top:240, left: vw+50},500);
+		$('#b66').animate({top:240, left: vw+150},500);
+		$('#b77').animate({top:240, left: vw+250},500);
+		$('.balloons').css('opacity','0.9');
+		$('.balloons h2').fadeIn(3000);
+		$(this).fadeOut('slow').delay(3000).promise().done(function(){
+			$('#story').fadeIn('slow');
+		});
+	});
+	
+	$('#story').click(function(){
+		$(this).fadeOut('slow');
+		$('.cake').fadeOut('fast').promise().done(function(){
+			$('.message').fadeIn('slow');
+		});
+		
+		var i;
+
+		function msgLoop (i) {
+			$("p:nth-child("+i+")").fadeOut('slow').delay(800).promise().done(function(){
+			i=i+1;
+			$("p:nth-child("+i+")").fadeIn('slow').delay(1000);
+			if(i==50){
+				$("p:nth-child(49)").fadeOut('slow').promise().done(function () {
+					$('.cake').fadeIn('fast');
+				});
+				
+			}
+			else{
+				msgLoop(i);
+			}			
+
+		});
+			// body...
+		}
+		
+		msgLoop(0);
+		
+	});
 });
 
-musicButton.addEventListener("click", async () => {
-  if (!song.paused) {
-    song.pause();
-    musicButton.setAttribute("aria-pressed", "false");
-    musicButton.innerHTML = '<span class="control-icon" aria-hidden="true">♫</span> Play music';
-    status.textContent = "Music paused. Tap play whenever you like.";
-    return;
-  }
 
-  try {
-    await song.play();
-    musicButton.setAttribute("aria-pressed", "true");
-    musicButton.innerHTML = '<span class="control-icon" aria-hidden="true">♫</span> Pause music';
-    revealButton("bannar_coming");
-    status.textContent = "A little birthday soundtrack, coming right up.";
-  } catch {
-    status.textContent = "Music could not start. Check your audio settings and try again.";
-  }
-});
 
-document.querySelector("#bannar_coming").addEventListener("click", (event) => {
-  document.querySelector(".birthday-banner").classList.add("is-visible");
-  event.currentTarget.hidden = true;
-  revealButton("balloons_flying");
-  status.textContent = "Looking festive already. Let’s release the balloons.";
-});
 
-document.querySelector("#balloons_flying").addEventListener("click", (event) => {
-  balloonStage.classList.add("is-released");
-  event.currentTarget.hidden = true;
-  revealButton("cake_fadein");
-  status.textContent = "Up they go! Every birthday needs a cake.";
-});
-
-document.querySelector("#cake_fadein").addEventListener("click", (event) => {
-  cake.classList.add("is-visible");
-  event.currentTarget.hidden = true;
-  revealButton("light_candle");
-  status.textContent = "The cake is ready. Let’s light the candle.";
-});
-
-document.querySelector("#light_candle").addEventListener("click", (event) => {
-  cake.classList.add("is-lit");
-  event.currentTarget.hidden = true;
-  revealButton("wish_message");
-  status.textContent = "Make a wish and get ready to blow out the candle.";
-});
-
-document.querySelector("#wish_message").addEventListener("click", (event) => {
-  document.querySelector("#birthday-message").classList.add("is-visible");
-  balloonStage.classList.add("is-wished");
-  event.currentTarget.hidden = true;
-  revealButton("story_button");
-  status.textContent = `Happy Birthday, ${recipientName || "birthday star"}!`;
-});
-
-document.querySelector("#story_button").addEventListener("click", (event) => {
-  const story = document.querySelector("#story");
-  story.classList.add("is-open");
-  event.currentTarget.hidden = true;
-  status.textContent = "A little birthday message, just for you.";
-  story.scrollIntoView({ behavior: "smooth", block: "center" });
-});
+//alert('hello');

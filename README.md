@@ -36,11 +36,11 @@ This project is a simple, yet elegant, single-page web application that displays
 
 ## 🛠️ Tech Stack
 
-This project is built with a focus on simplicity and performance, using modern browser features and no runtime dependencies:
+This project is built with a focus on simplicity and performance, using fundamental web technologies:
 
 * **HTML5:** For the structure and content of the webpage.
-* **CSS:** For responsive layouts, visual effects, and reduced-motion support.
-* **JavaScript:** Vanilla JavaScript for the interactive celebration.
+* **CSS3 & Less:** For styling and creating the beautiful animations.
+* **JavaScript & jQuery:** For the interactive elements and animations.
 
 ---
 
@@ -50,7 +50,7 @@ To get a local copy up and running, follow these simple steps.
 
 ### Prerequisites
 
-You will need Python 3 to run a local web server.
+You will need either Python or Node.js installed on your machine to run a local web server.
 
 ### Installation & Local Setup
 
@@ -66,27 +66,32 @@ You will need Python 3 to run a local web server.
 
     * **Using Python:**
         ```bash
-        python3 -m http.server 8081
+        python -m SimpleHTTPServer 8081
         ```
         Then, open your browser and navigate to `http://localhost:8081`.
 
-    * **Or, using the npm script (also requires Python 3):**
+    * **Using Node.js:**
+        First, install the dependencies:
         ```bash
-        npm start
+        npm install
         ```
-        Open `http://localhost:8081`.
+        Then, run the server:
+        ```bash
+        npm run server-node
+        ```
+        And navigate to `http://localhost:8081` in your browser.
 
 ---
 
 ## 🎮 Usage
 
-To personalize the greeting without editing the files, add a name to the URL:
+To customize this template for your own use, you can edit the `index.html` file to change the name and messages.
 
-```text
-http://localhost:8081/?name=Alex
+For example, to change the name, find the following line in `index.html` and replace "Present Name" with the desired name:
+
+```html
+<h1 class="happy-birthday">Happy Birthday Your-Name</h1>
 ```
-
-You can also change the default name and birthday note in `index.html`. The music button only plays after it is selected.
 
 ## Star History
 
