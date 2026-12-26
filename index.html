@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Akhand Pratap Singh</title>
   <style>
     * {
@@ -11,144 +11,135 @@
       box-sizing: border-box;
     }
 
-    body {
-      min-height: 100vh;
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden; /* Pure non-scrolling */
+      background: #f5f5f7; /* Clean Apple-style white background */
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
-      overflow: hidden;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-      background: #0a0c12;
       position: relative;
     }
 
-    /* Animated Ambient Background Blobs (Liquid feel ke liye) */
+    /* Soft pastel blobs taaki white background par liquid glass effect saaf dikhe */
     .bg-blob {
       position: absolute;
       border-radius: 50%;
-      filter: blur(90px);
-      opacity: 0.65;
+      filter: blur(85px);
+      opacity: 0.55;
       z-index: 0;
+      pointer-events: none;
       animation: float 14s ease-in-out infinite alternate;
     }
 
     .blob-1 {
-      width: 420px;
-      height: 420px;
-      background: linear-gradient(135deg, #2b5876, #4e4376);
-      top: -10%;
-      left: 10%;
+      width: 55vmax;
+      height: 55vmax;
+      background: radial-gradient(circle, #c8e6ff 0%, transparent 70%);
+      top: -20%;
+      left: -15%;
     }
 
     .blob-2 {
-      width: 380px;
-      height: 380px;
-      background: linear-gradient(135deg, #00c6ff, #0072ff);
-      bottom: -12%;
-      right: 12%;
-      animation-delay: -5s;
-    }
-
-    .blob-3 {
-      width: 280px;
-      height: 280px;
-      background: linear-gradient(135deg, #667eea, #764ba2);
-      top: 40%;
-      left: 55%;
-      opacity: 0.4;
-      animation-delay: -9s;
+      width: 50vmax;
+      height: 50vmax;
+      background: radial-gradient(circle, #e2d4ff 0%, transparent 70%);
+      bottom: -20%;
+      right: -15%;
+      animation-delay: -6s;
     }
 
     @keyframes float {
-      0% {
-        transform: translate(0, 0) scale(1);
-      }
-      100% {
-        transform: translate(40px, -30px) scale(1.12);
-      }
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -25px) scale(1.08); }
     }
 
-    /* Main Liquid Glass Card */
-    .glass-card {
+    /* Main Container jo screen ke hisab se bada hoga */
+    .stage {
       position: relative;
       z-index: 1;
-      width: min(90vw, 380px);
-      padding: 28px 24px 32px;
-      border-radius: 32px;
-      text-align: center;
-      background: linear-gradient(
-        145deg,
-        rgba(255, 255, 255, 0.16) 0%,
-        rgba(255, 255, 255, 0.05) 100%
-      );
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      width: 100%;
+      height: 100%;
+      padding: clamp(16px, 3vmin, 32px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: clamp(14px, 2.2vh, 22px);
+    }
+
+    /* Bada, halka ubhra hua photo frame */
+    .image-frame {
+      flex: 1;
+      min-height: 0; /* Flex overflow rokne ke liye */
+      width: 100%;
+      max-width: min(92vw, 1100px);
+      border-radius: clamp(24px, 3.5vmin, 38px);
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow:
-        0 25px 50px -12px rgba(0, 0, 0, 0.55),
-        inset 0 1px 1px rgba(255, 255, 255, 0.45),
-        inset 0 -1px 1px rgba(255, 255, 255, 0.08);
+        0 28px 60px -15px rgba(0, 0, 0, 0.16),
+        0 10px 25px -10px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
     }
 
-    .glass-card:hover {
-      transform: translateY(-6px) scale(1.01);
+    .image-frame:hover {
+      transform: translateY(-6px) scale(1.008);
       box-shadow:
-        0 35px 60px -12px rgba(0, 0, 0, 0.65),
-        inset 0 1px 2px rgba(255, 255, 255, 0.55);
+        0 38px 75px -18px rgba(0, 0, 0, 0.2),
+        0 14px 30px -12px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
     }
 
-    /* Thoda ubhra hua image frame */
-    .image-wrapper {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      border-radius: 22px;
-      overflow: hidden;
-      margin-bottom: 22px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      box-shadow:
-        0 18px 36px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.4);
-      transform: translateY(-4px);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .glass-card:hover .image-wrapper {
-      transform: translateY(-10px) scale(1.02);
-    }
-
-    .image-wrapper img {
+    .image-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       display: block;
     }
 
-    /* Naam ka typography */
-    .name {
-      font-size: 1.45rem;
+    /* Niche Liquid Glass Name Pill */
+    .name-glass {
+      flex-shrink: 0;
+      padding: clamp(12px, 1.8vh, 18px) clamp(26px, 4vw, 48px);
+      border-radius: 999px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.72) 0%,
+        rgba(255, 255, 255, 0.42) 100%
+      );
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 12px 30px -8px rgba(0, 0, 0, 0.12),
+        inset 0 1.5px 1px rgba(255, 255, 255, 1),
+        inset 0 -1px 1px rgba(0, 0, 0, 0.04);
+      color: #1d1d1f;
+      font-size: clamp(1.15rem, 2.4vw, 1.65rem);
       font-weight: 600;
       letter-spacing: -0.02em;
-      color: rgba(255, 255, 255, 0.95);
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      user-select: none;
     }
   </style>
 </head>
 <body>
 
-  <!-- Background ambient glow -->
   <div class="bg-blob blob-1"></div>
   <div class="bg-blob blob-2"></div>
-  <div class="bg-blob blob-3"></div>
 
-  <!-- Liquid Glass Card -->
-  <div class="glass-card">
-    <div class="image-wrapper">
+  <main class="stage">
+    <div class="image-frame">
       <img src="image.jpg" alt="Akhand Pratap Singh" />
     </div>
-    <h1 class="name">Akhand Pratap Singh</h1>
-  </div>
+    <h1 class="name-glass">Akhand Pratap Singh</h1>
+  </main>
 
 </body>
 </html>
